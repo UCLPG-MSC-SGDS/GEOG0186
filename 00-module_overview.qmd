@@ -55,10 +55,10 @@ The topics for the course are as follows:
 |09/12/26 | 09    | Air Quality II: Box Plots and T-tests                           |
 |16/12/26 | 10    | Portfolio Surgery & Wrap-up.                                    |
 
-## Questions & Discusson Forum on Moodle {.unnumbered}
+## Questions & Discussion Forum on Moodle {.unnumbered}
 
 On Moodle, you can use the [**Ask a question**](https://moodle.ucl.ac.uk/course/section.php?id=1274325) section to post general queries about the learning materials on this website, as well as any technical issues you encounter during your self-guided study. Please refer to that section on Moodle, and either I or one of the PGTAs will respond with solutions.
 
 :::{.callout-important}
-While Moodle is the central point for information and communications for **GEOG0186 Quantitative Skills** and where all formative assessments are submitted. However, note that all the weekly content will only be hosted on this dedicated web page and **not on Moodle**.
+Moodle is the central point for information and communications for **GEOG0186 Quantitative Skills**, and it is where all formative assessments are submitted. However, note that all the weekly content will only be hosted on this dedicated web page and **not on Moodle**.
 :::

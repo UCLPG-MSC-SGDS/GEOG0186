@@ -150,7 +150,7 @@ d <- 8
 d
 ```
 
-Notice how the objects `a`, `b`, `c` and `d` and its value are listed and stored in RStudio's environment panel. We can perform the following maths operations with these object values:
+Notice how the objects `a`, `b`, `c` and `d` and their values are listed and stored in RStudio's environment panel. We can perform the following maths operations with these object values:
 
 ```{r, eval=FALSE}
 # type the following and return an answer
@@ -240,7 +240,7 @@ class(a)
 class(b)
 ```
 
-We are now familiar with using the console and assigning numeric and string to objects, and identifying their data type. Let's learn who to enter data into RStudio and create our first data frame.
+We are now familiar with using the console and assigning numbers and strings to objects, and identifying their data type. Let's learn how to enter data into RStudio and create our first data frame.
 
 ## How to enter data and create variables in RStudio? (Length: 00:16:27)
 
@@ -250,7 +250,7 @@ embed_youtube('GlEQFX74bq4', height=400, allowfullscreen = TRUE) %>% use_align('
 ```
 [[**Watch on YouTube**]](https://youtu.be/GlEQFX74bq4)
 
-Here, we will learn some basics coding etiquettes creating a dataset from scratch using the two functions:
+Here, we will learn some basic coding conventions for creating a dataset from scratch using the two functions:
 
 - `c()` combine function
 - `data.frame()`: data frame function

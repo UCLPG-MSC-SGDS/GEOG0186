@@ -567,7 +567,7 @@ Warning
 </div>
 </div>
 <p><a href="https://youtu.be/_r0MTEnoOhg">[<strong>Watch on YouTube</strong>]</a></p>
-<p>For Windows user (on <strong>UCL PCs</strong>), its marginally different - the path location to this folder on a <strong>Windows</strong> machine would be written as follows, <code>"N:/Desktop/GEOG00186/Week 2"</code>. You can access this piece of information simply by:</p>
+<p>For Windows users (on <strong>UCL PCs</strong>), it is slightly different - the path location to this folder on a <strong>Windows</strong> machine would be written as follows, <code>"N:/Desktop/GEOG00186/Week 2"</code>. You can access this piece of information simply by:</p>
 <ol type="1">
 <li>Open the <strong>GEOG0186</strong> folder to reveal the <strong>Week 2</strong> folder.</li>
 <li>Open the <strong>Week 2</strong> folder where your downloaded data files have been stored.</li>
@@ -595,7 +595,7 @@ Warning
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">setwd</span>(<span class="st">"C:/Users/accountName/Desktop/GEOG0186/Week 2"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>If you type the code <code>getwd()</code> and quickly run it through console - if it returns the inputted path location - then you have done this correctly.</p>
-<p>Now, let us learn how to import a CSV data into RStudio.</p>
+<p>Now, let us learn how to import data from a CSV file into RStudio.</p>
 </section>
 </section>
 <section id="how-to-import-a-dataset-into-rstudio-length-000621" class="level2" data-number="1.3">
@@ -612,8 +612,8 @@ Warning
 <p><a href="https://youtu.be/MxBlUJkKOnA">[<strong>Watch on YouTube</strong>]</a></p>
 <p>A CSV file (short for Comma-Separated Values) is one of the most common formats for storing data. Each <strong>row</strong> is a <strong>single record</strong> or <strong>observation</strong>. For example, it can be details about a person, household unit, a city, or even disease events; and while each <strong>column</strong> is a <strong>variable</strong> (for example, population counts, temperature readings, or region name etc.).</p>
 <p>For this exercise, we will be using the <code>Primary Schools in Ealing.csv</code> dataset to build intuition on understanding the basics of data structure.</p>
-<p>Since, we have already set the work directory to folder containing this dataset. Importing it into RStudio would be a piece of cake.</p>
-<p>To read a CSV file into R, we can use the <code>read.csv()</code> function import it as a <strong>data frame object</strong> named <code>school_data</code> using the assignment operator (<code>&lt;-</code>):</p>
+<p>Since, we have already set the working directory to the folder containing this dataset. Importing it into RStudio would be a piece of cake.</p>
+<p>To read a CSV file into R, we can use the <code>read.csv()</code> function to import it as a <strong>data frame object</strong> named <code>school_data</code> using the assignment operator (<code>&lt;-</code>):</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load data into RStudio. The spreadsheet is stored in the object called 'school_data'</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>school_data <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="at">file =</span> <span class="st">"Primary Schools in Ealing.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -759,7 +759,7 @@ Important
 <li>Where it states <code>Row</code> within the square brackets specifies the subsetting, or filter action to be carried out based on rows.</li>
 <li>Where it states <code>Column</code> within the square brackets specifies the subsetting, or filter action to be carried out based on columns.</li>
 </ol>
-<p>Let’s take our <code>school_data</code> data frame as an example - if we select the first row (row number 1) and the first column (SchoolName), we have essentially filter out only the school name <code>Berrymede Junior School Primary</code>:</p>
+<p>Let’s take our <code>school_data</code> data frame as an example - if we select the first row (row number 1) and the first column (SchoolName), we have essentially selected the school name <code>Berrymede Junior School Primary</code>:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>data11 <span class="ot">&lt;-</span> school_data[<span class="dv">1</span>, <span class="dv">1</span>]</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>data11</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -767,7 +767,7 @@ Important
 <pre><code>[1] "Berrymede Junior School"</code></pre>
 </div>
 </div>
-<p>If you select only the first row (row number 1) and do not specific any numbers for the columns, you will be filtering out the entire row for row number 1:</p>
+<p>If you select only the first row (row number 1) and do not specify any numbers for the columns, you will be filtering out the entire row for row number 1:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>row1 <span class="ot">&lt;-</span> school_data[<span class="dv">1</span>, ]</span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>row1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -778,7 +778,7 @@ Important
 1           2</code></pre>
 </div>
 </div>
-<p>In the same vein, if you select only the column and do not specific any numbers for the rows, you will be filtering out the entire column (i.e., <code>SchoolName</code> variable) for column number 1 which is the list of all primary school names:</p>
+<p>In the same vein, if you select only the column and do not specify any numbers for the rows, you will be filtering out the entire column (i.e., <code>SchoolName</code> variable) for column number 1 which is the list of all primary school names:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>column1 <span class="ot">&lt;-</span> school_data[, <span class="dv">1</span>]</span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>column1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>

@@ -32,7 +32,7 @@ install.packages("openairmaps")
 install.packages("lubridate")
 ```
 
-After installing both packages, we will need to active them in order to use their functions. This can be done using the `library()` function. Let us process to activating these packages:
+After installing both packages, we will need to activate them in order to use their functions. This can be done using the `library()` function. Let us proceed to activate these packages:
 
 ```{r, activate_openair}
 library("openair")
@@ -44,9 +44,9 @@ library("lubridate")
 
 ### Site-level information - AURN
 
-The UK has a surprisingly large amount of air quality data that is publicly accessible. The first order of things is to understand exactly what air pollution monitoring sites are availabile (also called **Automatic Urban and Rural Networks (AURN)**), and what air pollution contaminants do they measure. We can access the details of air pollution monitoring sites using the `importMeta()` function.
+The UK has a surprisingly large amount of air quality data that is publicly accessible. The first order of things is to understand exactly what air pollution monitoring sites are available (also called **Automatic Urban and Rural Networks (AURN)**), and what air pollution contaminants do they measure. We can access the details of air pollution monitoring sites using the `importMeta()` function.
 
-Let us pull these details and store in a data frame:
+Let us pull these details and store them in a data frame:
 
 ```{r, all_aurn_stations}
 # view list of all points
@@ -61,7 +61,7 @@ This shows details of what each air pollution monitor station in the UK is measu
 knitr::include_graphics('assets/all_images/london_openair/dataframe_image.png', error = FALSE) 
 ```
 
-- The following columns **code**, **site** and **latitude & longitude** are key information that tells as the unique identifier, name and geographical position of these air pollution monitoring stations in the UK, respectively.
+- The following columns **code**, **site** and **latitude & longitude** are key information that tell us the unique identifier, name and geographical position of these air pollution monitoring stations in the UK, respectively.
 
 - The columns **variable** and **Parameter_name** contain the shorthand notation and actual name, respectively, of the air pollution contaminant being measure. 
 
@@ -76,7 +76,7 @@ networkMap(source = "aurn", control = "site_type", year = 2026)
 
 ### Air pollution information
 
-We explored details about the networks. Now, let us extract the actual pollution measures from the networks themselves - **daily averages**. The network of focus are at the following locations:
+We explored details about the networks. Now, let us extract the actual pollution measures from the networks themselves - **daily averages**. The sites of interest are at the following locations:
 
 - **London North Kensington** (Code: **KC1**)
 
@@ -87,7 +87,7 @@ We will extract the following parameters as an example:
 - Particulate matter (`pm2.5`)
 - Particulate matter (`pm10`)
 
-We can extract information into a data frame by using the `importAURN()` function. Let us pull the record available records in 2025:
+We can extract information into a data frame by using the `importAURN()` function. Let us retrieve the available records for 2026:
 
 ```{r, data_extraction_openair}
 air_KC1 <- importAURN(
@@ -103,7 +103,7 @@ Show the first 10 rows:
 head(air_KC1, n = 10)
 ```
 
-Data is never perfect! You will see that there is a lot of missing records across the period, and the fact that a network (i.e., **KC1**) has no data on **PM10** throughout 2025. Anyways, we now have our dataset - let us analysis it!
+Data is never perfect! You will see that there are many missing records across the period, and the fact that a network (i.e., **KC1**) has no data on **PM10** throughout 2025. Anyways, we now have our dataset - let us analyse it!
 
 ## Analysing UK air pollution data
 
@@ -121,7 +121,7 @@ air_KC1$date_formatted <- as.Date(air_KC1$date, format = "%Y-%m-%d")
 class(air_KC1$date_formatted)
 ```
 
-Now that its confirmed as a date format - we can proceed to create a **time series plot** specifically for NO2 at that location. 
+Now that we have confirmed the date format - we can proceed to create a **time series plot** specifically for NO2 at that location.
 
 We are going to use the `plot()` to create the graphical output, and `axis.Date()` to apply cosmetic changes to the x-axis which measures the time:
 
@@ -181,14 +181,14 @@ For instance, we can produce quarterly summaries by grouping the records accordi
 air_KC1$quarters <- quarters(air_KC1$date_formatted)
 ```
 
-Notice that new column was generated with each date defined as `Q1`, `Q2`, `Q3` or `Q4`. Now, we can use `tapply()` function to compute the mean and standard across the quarters:
+Notice that new column was generated with each date defined as `Q1`, `Q2`, `Q3` or `Q4`. Now, we can use `tapply()` function to compute the mean and standard deviation across the quarters:
 
 ```{r, mean_sd_quarters}
 tapply(air_KC1$no2, air_KC1$quarters, mean, na.rm = TRUE)
 tapply(air_KC1$no2, air_KC1$quarters, sd, na.rm = TRUE)
 ```
 
-If you want these results to be further broken down by month - it can be done but the coding is little bit involved. Unlike the `quarters()` function, RStudio does not have a function for months. So we will need to be a bit creative and pull the month value from the actual date column to group the dataset accordingly.
+If you want these results to be further broken down by month - it can be done but the coding is a little more involved. Unlike the `quarters()` function, RStudio does not have a function for months. So we will need to be a bit creative and pull the month value from the actual date column to group the dataset accordingly.
 
 In the `date` column (i.e., YYYY-MM-DD) the month string is contained as the **6th** and **7th** character in that string. We are going to extract the **6th** and **7th** character to create the needed month column for this analysis to get the monthly means of NO2. 
 
@@ -221,7 +221,7 @@ Without going too deep into the subject of correlations - its basic understandin
 - How pollutants interact
 - Whether one pollutant can help predict another
 
-For example, let us look at the correlation between **NO2** and **PM2.5** - perhaps, there could be some relationship? The first thing is to create a **scatterplot** showing the bivariable visually:
+For example, let us look at the correlation between **NO2** and **PM2.5** - perhaps, could there be a relationship? The first thing is to create a **scatterplot** showing the bivariable visually:
 
 ```{r, scatterplot_no2_pm25}
 plot(air_KC1$no2, air_KC1$pm2.5,
@@ -275,18 +275,18 @@ That is how you perform a regression model - the main resul of interest is the *
 
 # Worksheet Four: London Air Quality I
 
-In this worksheet, the aim of this worksheet is conduct exploration analysis of UK air pollution through the following tasks:
+In this worksheet, the aim of this worksheet is conduct an exploratory analysis of UK air pollution through the following tasks:
 
 1. The following information about the **TWO** AURN sites London has been listed accordingly:
 
 - **Camden Kerside** (Code: **CA1**)
 - **London Bloomsbury** (Code: **CLL2**)
 - **Data type**: _Daily_
-- **Particular matter** (`pm2.5`)
-- **Particular matter** (`pm10`)
+- **Particulate matter** (`pm2.5`)
+- **Particulate matter** (`pm10`)
 - **Year** (`2025`)
 
-From the above information, use the `importAURN()` code to extract all 2025 measure for **PM2.5** and **PM10** from **CA1** and **CLL2** locations. What is the code syntax for this operation?
+From the above information, use the `importAURN()` code to extract all 2025 measurements for **PM2.5** and **PM10** from **CA1** and **CLL2** locations. What is the code syntax for this operation?
 
 **HINT**: The code syntax should resemble the follow: `importAURN(site = c(...), year = , data_type = , pollutant = c(...))`. The data extraction for both **CA1** and **CLL2** need to be performed in one line of code for efficiency.
 

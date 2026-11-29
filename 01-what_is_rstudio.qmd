@@ -38,8 +38,8 @@ To use RStudio, you must first install R (Base) before installing RStudio. Follo
 **OS User type**| **R (Base)** | **RStudio Desktop**
 ------------ | ------------- | -------------
 Windows | [**R-4.6.1-win.exe**](https://cran.r-project.org/bin/windows/base/R-4.6.1-win.exe)| [**RStudio-2026.09.0-174.exe**](https://download1.rstudio.org/electron/windows/RStudio-2026.09.0-174.exe)
-MAC (Intel) | [**R-4.6.1-x86_64.pkg**](https://cran.r-project.org/bin/macosx/big-sur-x86_64/base/R-4.6.1-x86_64.pkg)| [**RStudio-2026.09.0-174.dmg**](https://download1.rstudio.org/electron/macos/RStudio-2026.09.0-174.dmg)
-MAC (M1-5) | [**R-4.6.1-arm64.pkg**](https://cran.r-project.org/bin/macosx/sonoma-arm64/base/R-4.6.1-arm64.pkg)| [**RStudio-2026.09.0-174.dmg**](https://download1.rstudio.org/electron/macos/RStudio-2026.09.0-174.dmg)
+Mac (Intel) | [**R-4.6.1-x86_64.pkg**](https://cran.r-project.org/bin/macosx/big-sur-x86_64/base/R-4.6.1-x86_64.pkg)| [**RStudio-2026.09.0-174.dmg**](https://download1.rstudio.org/electron/macos/RStudio-2026.09.0-174.dmg)
+Mac (M1-5) | [**R-4.6.1-arm64.pkg**](https://cran.r-project.org/bin/macosx/sonoma-arm64/base/R-4.6.1-arm64.pkg)| [**RStudio-2026.09.0-174.dmg**](https://download1.rstudio.org/electron/macos/RStudio-2026.09.0-174.dmg)
 
 :::{.callout-important}
 **R (Base)** is very particular about the operating system! Please be sure to use the correct installer for your computer:
@@ -64,7 +64,7 @@ embed_youtube('M0aC9GqNt3M', height=400, allowfullscreen = TRUE) %>% use_align('
 ```
 [[**Watch on YouTube**]](https://youtu.be/M0aC9GqNt3M)
 
-Go to any PC cluster in UCL and simply log on to a computer. Use the UCL Applications tool to access the desired software. 
+Go to any PC cluster at UCL and simply log on to a computer. Use the UCL Applications tool to access the desired software.
 
 ## Remotely Access through UCL Desktop@Anywhere (Length: 00:09:34) {.unnumbered}
 
@@ -74,7 +74,7 @@ embed_youtube('hwGHlFZ9UDY', height=400, allowfullscreen = TRUE) %>% use_align('
 ```
 [[**Watch on YouTube**]](https://youtu.be/hwGHlFZ9UDY)
 
-To use RStudio (or any other software which UCL provides as service to students) remotely from your laptop/PC/tablet, you can:
+To use RStudio (or any other software which UCL provides as a service to students) remotely from your laptop/PC/tablet, you can:
 
 - Go to [https://www.ucl.ac.uk/isd/services/computers/remote-access/desktopucl-anywhere](https://www.ucl.ac.uk/isd/services/computers/remote-access/desktopucl-anywhere).
 - Click on the blue button that says: "**Log in to Desktop @ UCL Anywhere.**"

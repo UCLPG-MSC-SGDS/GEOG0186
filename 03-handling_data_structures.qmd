@@ -79,7 +79,7 @@ embed_youtube('_r0MTEnoOhg', height=400, allowfullscreen = TRUE) %>% use_align('
 ```
 [[**Watch on YouTube**]](https://youtu.be/_r0MTEnoOhg)
 
-For Windows user (on **UCL PCs**), its marginally different - the path location to this folder on a **Windows** machine would be written as follows, `"N:/Desktop/GEOG00186/Week 2"`. You can access this piece of information simply by:
+For Windows users (on **UCL PCs**), it is slightly different - the path location to this folder on a **Windows** machine would be written as follows, `"N:/Desktop/GEOG00186/Week 2"`. You can access this piece of information simply by:
 
 1. Open the **GEOG0186** folder to reveal the **Week 2** folder.
 2. Open the **Week 2** folder where your downloaded data files have been stored.
@@ -104,7 +104,7 @@ setwd("C:/Users/accountName/Desktop/GEOG0186/Week 2")
 
 If you type the code `getwd()` and quickly run it through console - if it returns the inputted path location - then you have done this correctly.
 
-Now, let us learn how to import a CSV data into RStudio.
+Now, let us learn how to import data from a CSV file into RStudio.
 
 ## How to Import a Dataset into RStudio (Length: 00:06:21)
 
@@ -119,9 +119,9 @@ Each **row** is a **single record** or **observation**. For example, it can be d
 
 For this exercise, we will be using the `Primary Schools in Ealing.csv` dataset to build intuition on understanding the basics of data structure.
 
-Since, we have already set the work directory to folder containing this dataset. Importing it into RStudio would be a piece of cake.
+Since, we have already set the working directory to the folder containing this dataset. Importing it into RStudio would be a piece of cake.
 
-To read a CSV file into R, we can use the `read.csv()` function import it as a **data frame object** named `school_data` using the assignment operator (`<-`):
+To read a CSV file into R, we can use the `read.csv()` function to import it as a **data frame object** named `school_data` using the assignment operator (`<-`):
 
 ```{r setup, include = FALSE}
 knitr::opts_knit$set(root.dir = "/Users/anwarmusah/Documents/Websites/GEOG0186/datasets/All Data")
@@ -216,21 +216,21 @@ Breakdown of `dataframe[Row, Column]`code:
 2. Where it states `Row` within the square brackets specifies the subsetting, or filter action to be carried out based on rows.
 3. Where it states `Column` within the square brackets specifies the subsetting, or filter action to be carried out based on columns.
 
-Let's take our `school_data` data frame as an example - if we select the first row (row number 1) and the first column (SchoolName), we have essentially filter out only the school name `Berrymede Junior School Primary`:
+Let's take our `school_data` data frame as an example - if we select the first row (row number 1) and the first column (SchoolName), we have essentially selected the school name `Berrymede Junior School Primary`:
 
 ```{r}
 data11 <- school_data[1, 1]
 data11
 ```
 
-If you select only the first row (row number 1) and do not specific any numbers for the columns, you will be filtering out the entire row for row number 1:
+If you select only the first row (row number 1) and do not specify any numbers for the columns, you will be filtering out the entire row for row number 1:
 
 ```{r}
 row1 <- school_data[1, ]
 row1
 ```
 
-In the same vein, if you select only the column and do not specific any numbers for the rows, you will be filtering out the entire column (i.e., `SchoolName` variable) for column number 1 which is the list of all primary school names:
+In the same vein, if you select only the column and do not specify any numbers for the rows, you will be filtering out the entire column (i.e., `SchoolName` variable) for column number 1 which is the list of all primary school names:
 
 ```{r}
 column1 <- school_data[, 1]

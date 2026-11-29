@@ -12,7 +12,7 @@ In **Week 3 & 4's Examining Data II**, we learnt how to perform some basic descr
 
 2. **Cumulative frequency distribution of ambient NO$_2$ levels in Barcelona**, which - based on a stated value/threshold of interest - indicated how often a particular measure for N0$_2$ was observed. For example, based on this threshold `<50ppb`, we found that it corresponds to 246 measurements for NO$_2$ below `50ppb` which composed of `0.3426 (34.26%)` of the data.
 
-3. **Histogram**, which was simply a graphically representation that reflected our Frequency distribution. For instance, the image we produced last week:
+3. **Histogram**, which was simply a graphical representation that reflected our Frequency distribution. For instance, the image we produced last week:
 
 ```{r echo=FALSE, out.width = "100%", fig.align='center', cache=TRUE,}
 knitr::include_graphics('assets/all_images/probability/image6_histogram.png', error = FALSE) 
@@ -33,10 +33,10 @@ embed_youtube('fiY01v3Zpc0', height=400) %>% use_align('center')
 Watch on [**[YouTube]**](https://youtu.be/fiY01v3Zpc0)
 
 :::{.callout-note}
-I want to acknowledge that this video is a re-used asset from the old **GEOG0013: Geography in the Field I** module which no longer exist.
+I want to acknowledge that this video is a re-used asset from the old **GEOG0013: Geography in the Field I** module which no longer exists.
 :::
 
-Do remember a time in our GSCEs when we were asked to compute the probability of an event such as - let's say - what the probability of throwing a die just once and it showing the value "six" as an outcome? The obvious answer to that is `1/6`. Here, we computed the **probability** of just a **single outcome**. **Probability Distributions** on the other hand allows us to compute **probabilities** for **ALL possible outcomes**. There are [**several**](https://en.wikipedia.org/wiki/List_of_probability_distributions) different types of probability distributions; however, the most common types you will come across in data science are: 
+Do you remember a time in our GCSEs when we were asked to compute the probability of an event such as - let's say - what the probability of throwing a die just once and it showing the value "six" as an outcome? The obvious answer to that is `1/6`. Here, we computed the **probability** of just a **single outcome**. **Probability Distributions** on the other hand allows us to compute **probabilities** for **ALL possible outcomes**. There are [**several**](https://en.wikipedia.org/wiki/List_of_probability_distributions) different types of probability distributions; however, the most common types you will come across in data science are:
 
 - **Normal Distribution** for continuous data that are _measurable_ (e.g., height, age, air pollution levels etc.)
 - **Poisson Distribution** for discrete data that are _countable_ (e.g., number of COVID-19 cases, reported number of phone snatched victims etc.,)
@@ -70,7 +70,7 @@ embed_youtube('tE-TnsHz43s', height=400) %>% use_align('center')
 Watch on [**[YouTube]**](https://youtu.be/tE-TnsHz43s)
 
 :::{.callout-note}
-I want to acknowledge that this video is a re-used asset from the old **GEOG0013: Geography in the Field I** module which no longer exist.
+I want to acknowledge that this video is a re-used asset from the old **GEOG0013: Geography in the Field I** module which no longer exists.
 :::
 
 We will need to re-import the `Barcelona_Air_Pollution_data.csv` into RStudio and call this object `air_quality_data`. Recall, we used this data in Week 3 - you can get the dataset from here and view instructions accordingly  [**[HERE]**](https://uclpg-msc-sgds.github.io/GEOG0186/04-frequency_distribution.html#learning-outcomes)).
@@ -105,7 +105,7 @@ intervals <- seq(0, 130, 10)
 intervals
 ```
 
-Now, we are going to create the a vector for the **x-axis** which will contain a sequence of **every** possible value for the NO$_2$ within the range of `2ppb` (minimum) to `130ppb` (maximum). Here, we will create a series of clean values of equal intervals of `0.01` starting from `2` (lowest possible value), and up to `130` (highest possible value) that we know from our dataset.
+Now, we are going to create a vector for the **x-axis** which will contain a sequence of **every** possible value for the NO$_2$ within the range of `2ppb` (minimum) to `130ppb` (maximum). Here, we will create a series of clean values of equal intervals of `0.01` starting from `2` (lowest possible value), and up to `130` (highest possible value) that we know from our dataset.
 
 ```{r create_xaxis_values}
 # create actual x-axis for every single possible value between 2 to 130
@@ -161,13 +161,13 @@ plot(x_axis, probability_estimates, type = "l", lwd = 3, axes = FALSE,
 axis(1, at = intervals)
 ```
 
-Let see the maximum probability density estimate, this information will help us to customise the y-axis appropriately
+Let’s see the maximum probability density estimate, this information will help us to customise the y-axis appropriately
 
 ```{r prob_den_max}
 max(probability_estimates)
 ```
 
-Its `0.01933797`. Okay then, so let's add y-axis which starts from `0` and end at `0.020` spaced at intervals of `0.005`.
+It is `0.01933797`. Okay then, so let's add y-axis which starts from `0` and end at `0.020` spaced at intervals of `0.005`.
 
 ```{r dnorm_plot_part3}
 # create a plot from scratch
@@ -220,7 +220,7 @@ embed_youtube('1OLAnjj2yjc', height=400) %>% use_align('center')
 Watch on [**[YouTube]**](https://youtu.be/1OLAnjj2yjc)
 
 :::{.callout-note}
-I want to acknowledge that this video is a re-used asset from the old **GEOG0013: Geography in the Field I** module which no longer exist.
+I want to acknowledge that this video is a re-used asset from the old **GEOG0013: Geography in the Field I** module which no longer exists.
 :::
 
 From the above graph - the image shows that for each value of  NO$_2$ along the x-axis corresponds to some **probability density** estimate on the y-axis. For instance, the **probability density** for NO$_2$ levels being **exactly** equal to `63ppb` is `0.01911` (`1.911%`); and for an example, the **probability density** for NO$_2$ levels being **exactly** equal to `80ppb` is `0.01191` (`1.1191%`) etc. 

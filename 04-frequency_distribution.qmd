@@ -36,11 +36,11 @@ Jump straight to the coding exercise by clicking [**HERE**](https://uclpg-msc-sg
 Statistics is broadly split into two main areas:
 
 1.	Descriptive statistics, which focuses on describing the visible characteristics about a dataset
-2.	Inferential statistics is more research-based, which focuses on making predictions (rather than stating facts) and testing hypothesis about a phenomenon.
+2.	Inferential statistics is more research-based, which focuses on making predictions (rather than stating facts) and testing hypotheses about a phenomenon.
 
 **Definition 2**: A variable is any characteristics, numbered value, or quantity that can be measured or counted. A variable can also be referred to a data Item. A variable can be broadly classified as discrete, continuous or categorical variable.
 
-We have provided two videos: the first which broadly explains why statistics as a subject is important; and the second explains in much details what statistics is as a subject, and what are the various data types.
+We have provided two videos: the first which broadly explains why statistics as a subject is important; and the second explains in detail what statistics is as a subject, and what are the various data types.
 
 **[Theory] Why is statistics important? (Length: 13:21 minutes)**
 ```{r video_6, warnings=FALSE, message=FALSE, echo=FALSE}
@@ -68,7 +68,7 @@ embed_youtube('unkwigmi2xY', height=400, allowfullscreen = TRUE) %>% use_align('
 ```
 [[**Watch on YouTube**]](https://youtu.be/unkwigmi2xY)
 
-Let us import for following dataset `Barcelona_Air_Pollution_data.csv` into RStudio, and call this object `air_ quality_data`.
+Let us import the following dataset `Barcelona_Air_Pollution_data.csv` into RStudio, and call this object `air_ quality_data`.
 
 ```{r set_up_path_GIF2, include = FALSE}
 knitr::opts_knit$set(root.dir = "/Users/anwarmusah/Documents/Websites/GEOG0186/datasets/All Data")
@@ -95,7 +95,7 @@ Now, import you the data set as follows:
 air_quality_data <- read.csv("Barcelona_Air_Pollution_data.csv")
 ```
 
-You use the command `View()` see the full data viewer, or `head()` to see the first five rows of the dataset. 
+You use the command `View()` to see the full data viewer, or `head()` to see the first five rows of the dataset.
 
 ```{r, eval=FALSE}
 # see imported dataset
@@ -154,7 +154,7 @@ The minimum value for NO$_2$ is 2 and the maximum is 130. We can group the 718 o
 The way and manner you specify the classes and interval are up to you really. Here, 10 is being used for convenience.
 :::
 
-The interval width is 10, we can generate sequence of number from 0 to 130, inclusively, to create the **classes** which in turn be used to group the 718 observations into 13 classes using the `seq()` and `cut()`.
+The interval width is 10, we can generate a sequence of numbers from 0 to 130, inclusively, to create the **classes** which in turn be used to group the 718 observations into 13 classes using the `seq()` and `cut()`.
 
 For example:
 
@@ -168,7 +168,7 @@ classes <- seq(0, 130, 10)
 classes
 ```
 
-The sequence of values are stored in the object called `classes`. Now, let us apply the `cut()` function to group the NO$_2$ data accordingly. We can do this by generating a new variable called `Groups`.
+The sequence of values is stored in the object called `classes`. Now, let us apply the `cut()` function to group the NO$_2$ data accordingly. We can do this by generating a new variable called `Groups`.
 
 ```{r gen_classes}
 # tell the cut() function to group NO2_est using the classes object
@@ -207,7 +207,7 @@ frequency_results <- data.frame(table(air_quality_data$Groups))
 frequency_results
 ```
 
-You can see column names `Var1` and `Freq`. The `Var1` is the original `Groups` columns which incidentally been renamed to `Var1`. The `Freq` column was generated from the `table()` function. We can rename the 1st and 2nd columns using `colnames()`.
+You can see column names `Var1` and `Freq`. The `Var1` is the original `Groups` columns which has been renamed to `Var1`. The `Freq` column was generated from the `table()` function. We can rename the 1st and 2nd columns using `colnames()`.
 
 ```{r column_name1}
 # rename first column t9 "Groups"
@@ -228,7 +228,7 @@ frequency_results$relativeFreq <- frequency_results$Frequency/718
 ```
 
 :::{.callout-note}
-**Interpretation of frequency**: The above table output show the frequency distribution of a set of concentrations for Nitrogen Dioxide measured in Eixample (in Barcelona). The group with the highest frequency value is `50-60ppb` (i.e., 137) which accounts for **0.1908 (19.08%)** of the data. These measurements typically fall under the category that's considered to cause moderate harm to humans.   
+**Interpretation of frequency**: The above table shows the frequency distribution of a set of concentrations for Nitrogen Dioxide measured in Eixample (in Barcelona). The group with the highest frequency value is `50-60ppb` (i.e., 137) which accounts for **0.1908 (19.08%)** of the data. These measurements typically fall under the category that's considered to cause moderate harm to humans.
 :::
 
 Let's add the **Cumulative Frequency** and **Cumulative Relative Frequency** i.e., percentage using this cumulative summation code i.e., `cumsum` function below:
@@ -249,7 +249,7 @@ frequency_results
 :::
 
 :::{.callout-note}
-**Interpretation of cumulative frequency**: The above table output show the cumulative frequency distribution ambient concentrations for Nitrogen Dioxide measured in Eixample (in Barcelona). We can see that there are  246 measurements or less with N0$_2$ concentrations to be considered as negligible or low impact to health (`<50ppb`). This corresponds to **0.3426 (34.26%)** of the data. 
+**Interpretation of cumulative frequency**: The above table shows the cumulative frequency distribution of ambient concentrations for Nitrogen Dioxide measured in Eixample (in Barcelona). We can see that there are  246 measurements or less with N0$_2$ concentrations to be considered as negligible or low impact to health (`<50ppb`). This corresponds to **0.3426 (34.26%)** of the data.
 
 Conversely, we can also say - we can see that there are 472 measurements with N0$_2$ concentrations more than `50ppb` which is considered to be moderate or high impact to human health. This corresponds to **0.6573 (65.73%)** of the data. 
 :::

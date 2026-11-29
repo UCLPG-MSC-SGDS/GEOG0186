@@ -135,13 +135,13 @@ download.file(URL_london_recycling,
 	mode = "wb")
 ```
 
-If you check in your work directory folder - you see that the dataset has been downloaded and automatically save there.
+If you check in your work directory folder - you see that the dataset has been downloaded and automatically saved there.
 
 ```{r echo=FALSE, out.width = "100%", fig.align='center', cache=TRUE,}
 knitr::include_graphics('assets/all_images/open_source_website/05_downloaded.png', error = FALSE)
 ```
 
-You can open the dataset and its all in order:
+You can open the dataset and see that it is in order:
 
 ```{r, open_downloaded_table1}
 # use read.csv() function to open it
@@ -183,7 +183,7 @@ avg_recycling_rates
 
 ### Exercise
 
-1. Have ago at using the `download.file()` function for saving and importing the remaining two datasets in RStudio
+1. Have a go at using the `download.file()` function for saving and importing the remaining two datasets in RStudio
 
 - **Waste Re-use Centres**
 - **Fly-tipping Incidents**
@@ -192,8 +192,8 @@ avg_recycling_rates
 **HINTS**
 
 - Go to the website: [**London DATASTORE**](https://data.london.gov.uk)
-- Navigate through the website. You can use the search bar search for the desired dataset.
-- Remember to extract the URL link to dataset by right-clicking the **[Download]** button and selecting **[Copy link]**
+- Navigate through the website. You can use the search bar to search for the desired dataset.
+- Remember to extract the URL for the dataset by right-clicking the **[Download]** button and selecting **[Copy link]**
 - Use CSV version of the datasets.
 - Use the `read.csv()` to import the downloaded datasets into RStudio: 1.) name the fly-tipping records as `flytipping_data`; 2.) name the waste re-use centre records as `waste_reuse_data`.
 :::

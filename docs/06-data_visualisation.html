@@ -441,7 +441,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#step-10-full-axis-control---custom-major-minor-ticks" id="toc-step-10-full-axis-control---custom-major-minor-ticks" class="nav-link" data-scroll-target="#step-10-full-axis-control---custom-major-minor-ticks"><span class="header-section-number">1.2.1.10</span> STEP 10: Full axis control - custom major &amp; minor ticks</a></li>
   <li><a href="#step-11-map-colours-shapes-to-distinguish-categories-to-produce-a-legend" id="toc-step-11-map-colours-shapes-to-distinguish-categories-to-produce-a-legend" class="nav-link" data-scroll-target="#step-11-map-colours-shapes-to-distinguish-categories-to-produce-a-legend"><span class="header-section-number">1.2.1.11</span> STEP 11: Map colours &amp; shapes to distinguish categories to produce a Legend</a></li>
   </ul></li>
-  <li><a href="#box-plotting" id="toc-box-plotting" class="nav-link" data-scroll-target="#box-plotting"><span class="header-section-number">1.2.2</span> Box plotting</a></li>
+  <li><a href="#boxplots" id="toc-boxplots" class="nav-link" data-scroll-target="#boxplots"><span class="header-section-number">1.2.2</span> Boxplots</a></li>
   </ul></li>
   </ul></li>
   <li><a href="#worksheet-two-descriptive-analysis" id="toc-worksheet-two-descriptive-analysis" class="nav-link" data-scroll-target="#worksheet-two-descriptive-analysis"><span class="header-section-number">2</span> Worksheet Two: Descriptive Analysis</a></li>
@@ -510,7 +510,7 @@ Warning
 <p>The emphasis is building a plot from scratch and fully customising it. Alright, let’s begin!</p>
 <section id="setting-working-directory-reading-a-csv-file" class="level3" data-number="1.2.1">
 <h3 data-number="1.2.1" class="anchored" data-anchor-id="setting-working-directory-reading-a-csv-file"><span class="header-section-number">1.2.1</span> Setting Working Directory &amp; Reading a CSV File</h3>
-<p>Let us import for following dataset <code>Barcelona_Air_Pollution_DayNight-Time_data.csv</code> into RStudio, and call this object <code>air_pollution_daily_data</code>.</p>
+<p>Let us import the following dataset <code>Barcelona_Air_Pollution_DayNight-Time_data.csv</code> into RStudio, and call this object <code>air_pollution_daily_data</code>.</p>
 <p>Setting the work directory should be second nature to you now at the point. Remember - always make sure that your work directory is linked to your folder containing your data.</p>
 <p>For <strong>Windows</strong>:</p>
 <div class="cell">
@@ -812,7 +812,7 @@ Note
 <h4 data-number="1.2.1.9" class="anchored" data-anchor-id="step-9-customise-colours"><span class="header-section-number">1.2.1.9</span> STEP 9: Customise colours</h4>
 <p>You can control the overall colour scheme for points, titles, and axis labels with <code>col</code>, <code>col.main</code> and <code>col.lab</code>, respectively:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># add colour to pooints</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># add colour to points</span></span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="co"># add colour to main title</span></span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="co"># add colour to axis title</span></span>
 <span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a></span>
@@ -963,8 +963,8 @@ Note
 <p>That’s how you build a graph! You have now been exposed to making a <code>boxplot()</code>, <code>hist()</code> and scatterplot through <code>plot()</code>. Let’s do a final stretch with the boxplots - when dealing with multiple categories!</p>
 </section>
 </section>
-<section id="box-plotting" class="level3" data-number="1.2.2">
-<h3 data-number="1.2.2" class="anchored" data-anchor-id="box-plotting"><span class="header-section-number">1.2.2</span> Box plotting</h3>
+<section id="boxplots" class="level3" data-number="1.2.2">
+<h3 data-number="1.2.2" class="anchored" data-anchor-id="boxplots"><span class="header-section-number">1.2.2</span> Boxplots</h3>
 <p>Suppose we want to visual the distribution of these contaminants broken down by day/night-time. Instead of plotting them separately, you can use the <code>~</code> sign to achieve the breakdown.</p>
 <p>Box plot for NO2:</p>
 <div class="cell">

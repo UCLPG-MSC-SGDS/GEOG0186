@@ -37,7 +37,7 @@ The emphasis is building a plot from scratch and fully customising it. Alright, 
 
 ### Setting Working Directory & Reading a CSV File
 
-Let us import for following dataset `Barcelona_Air_Pollution_DayNight-Time_data.csv` into RStudio, and call this object `air_pollution_daily_data`.
+Let us import the following dataset `Barcelona_Air_Pollution_DayNight-Time_data.csv` into RStudio, and call this object `air_pollution_daily_data`.
 
 ```{r set_up_path_wk5, include = FALSE}
 knitr::opts_knit$set(root.dir = "/Users/anwarmusah/Documents/Websites/GEOG0186/datasets/All Data")
@@ -250,7 +250,7 @@ plot(air_pollution_daily_data$NO2_Daily_Average, air_pollution_daily_data$PM10_D
 You can control the overall colour scheme for points, titles, and axis labels with `col`, `col.main` and `col.lab`, respectively:
 
 ```{r add_colours_graph}
-# add colour to pooints
+# add colour to points
 # add colour to main title
 # add colour to axis title
 
@@ -378,7 +378,7 @@ legend("topright", legend = categories, bty = "n",
 
 That's how you build a graph! You have now been exposed to making a `boxplot()`, `hist()` and scatterplot through `plot()`. Let's do a final stretch with the boxplots - when dealing with multiple categories!
 
-### Box plotting
+### Boxplots
 
 Suppose we want to visual the distribution of these contaminants broken down by day/night-time. Instead of plotting them separately, you can use the `~` sign to achieve the breakdown.
 

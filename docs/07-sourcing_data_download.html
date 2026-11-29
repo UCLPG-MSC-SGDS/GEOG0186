@@ -608,7 +608,7 @@ Warning
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">destfile =</span> <span class="st">"London_households_recycling_borough.csv"</span>, </span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">mode =</span> <span class="st">"wb"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>If you check in your work directory folder - you see that the dataset has been downloaded and automatically save there.</p>
+<p>If you check in your work directory folder - you see that the dataset has been downloaded and automatically saved there.</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -618,7 +618,7 @@ Warning
 </div>
 </div>
 </div>
-<p>You can open the dataset and its all in order:</p>
+<p>You can open the dataset and see that it is in order:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># use read.csv() function to open it</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>recycling_data <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"London_households_recycling_borough.csv"</span>)</span>
@@ -626,7 +626,7 @@ Warning
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co"># show structure</span></span>
 <span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(recycling_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>'data.frame':   903 obs. of  4 variables:
+<pre><code>'data.frame':   948 obs. of  4 variables:
  $ Code           : chr  "E09000001" "E09000002" "E09000003" "E09000004" ...
  $ Area           : chr  "City of London" "Barking and Dagenham" "Barnet" "Bexley" ...
  $ Year           : chr  "2003/04" "2003/04" "2003/04" "2003/04" ...
@@ -655,7 +655,7 @@ Warning
 <span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="co"># show structure</span></span>
 <span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(recycling_data_2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>'data.frame':   903 obs. of  4 variables:
+<pre><code>'data.frame':   948 obs. of  4 variables:
  $ Code           : chr  "E09000001" "E09000002" "E09000003" "E09000004" ...
  $ Area           : chr  "City of London" "Barking and Dagenham" "Barnet" "Bexley" ...
  $ Year           : chr  "2003/04" "2003/04" "2003/04" "2003/04" ...
@@ -684,42 +684,42 @@ Warning
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>avg_recycling_rates <span class="ot">&lt;-</span> <span class="fu">tapply</span>(recycling_data<span class="sc">$</span>Recycling_Rates, recycling_data<span class="sc">$</span>Area, mean, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>avg_recycling_rates</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>    Barking and Dagenham                   Barnet                   Bexley 
-                24.28571                 31.14286                 47.09524 
-                   Brent                  Bromley                   Camden 
-                30.71429                 42.42857                 28.00000 
-          City of London                  Croydon                   Ealing 
-                29.61905                 33.90476                 38.90476 
-                    East            East Midlands                  Enfield 
-                44.28571                 41.23810                 32.04762 
-                 England                Greenwich                  Hackney 
-                38.71429                 31.95238                 23.33333 
-  Hammersmith and Fulham                 Haringey                   Harrow 
-                24.42857                 27.61905                 37.66667 
-                Havering               Hillingdon                 Hounslow 
-                30.47619                 37.90476                 30.04762 
-               Islington   Kensington and Chelsea     Kingston upon Thames 
-                27.14286                 25.42857                 40.47619 
-                 Lambeth                 Lewisham                   London 
-                26.80952                 19.71429                 29.80952 
-                  Merton                   Newham               North East 
-                34.14286                 16.76190                 31.66667 
-              North West                Redbridge     Richmond upon Thames 
-                39.23810                 25.47619                 39.14286 
-              South East               South West                Southwark 
-                40.80952                 43.66667                 27.28571 
-                  Sutton            Tower Hamlets           Waltham Forest 
-                37.85714                 20.28571                 29.28571 
-              Wandsworth            West Midlands              Westminster 
-                22.85714                 36.66667                 20.61905 
-Yorkshire and the Humber 
-                37.19048 </code></pre>
+<pre><code>                             Barking and Dagenham                   Barnet 
+                     NaN                 24.59091                 31.00000 
+                  Bexley                    Brent                  Bromley 
+                47.13636                 30.81818                 42.77273 
+                  Camden           City of London                  Croydon 
+                28.00000                 29.45455                 34.00000 
+                  Ealing                     East            East Midlands 
+                39.36364                 44.31818                 41.27273 
+                 Enfield                  England                Greenwich 
+                32.09091                 38.86364                 32.00000 
+                 Hackney   Hammersmith and Fulham                 Haringey 
+                23.40909                 24.68182                 27.68182 
+                  Harrow                 Havering               Hillingdon 
+                37.36364                 30.81818                 37.86364 
+                Hounslow                Islington   Kensington and Chelsea 
+                30.36364                 27.40909                 25.31818 
+    Kingston upon Thames                  Lambeth                 Lewisham 
+                40.63636                 27.09091                 20.04545 
+                  London                   Merton                   Newham 
+                29.95455                 34.31818                 17.31818 
+              North East               North West                Redbridge 
+                31.63636                 39.50000                 25.72727 
+    Richmond upon Thames               South East               South West 
+                39.31818                 41.04545                 43.90909 
+               Southwark                   Sutton            Tower Hamlets 
+                27.59091                 38.00000                 20.13636 
+          Waltham Forest               Wandsworth            West Midlands 
+                29.50000                 23.09091                 36.72727 
+             Westminster Yorkshire and the Humber 
+                20.77273                 37.36364 </code></pre>
 </div>
 </div>
 <section id="exercise" class="level3" data-number="1.3.1">
 <h3 data-number="1.3.1" class="anchored" data-anchor-id="exercise"><span class="header-section-number">1.3.1</span> Exercise</h3>
 <ol type="1">
-<li>Have ago at using the <code>download.file()</code> function for saving and importing the remaining two datasets in RStudio</li>
+<li>Have a go at using the <code>download.file()</code> function for saving and importing the remaining two datasets in RStudio</li>
 </ol>
 <ul>
 <li><strong>Waste Re-use Centres</strong></li>
@@ -738,8 +738,8 @@ Important
 <p><strong>HINTS</strong></p>
 <ul>
 <li>Go to the website: <a href="https://data.london.gov.uk"><strong>London DATASTORE</strong></a></li>
-<li>Navigate through the website. You can use the search bar search for the desired dataset.</li>
-<li>Remember to extract the URL link to dataset by right-clicking the <strong>[Download]</strong> button and selecting <strong>[Copy link]</strong></li>
+<li>Navigate through the website. You can use the search bar to search for the desired dataset.</li>
+<li>Remember to extract the URL for the dataset by right-clicking the <strong>[Download]</strong> button and selecting <strong>[Copy link]</strong></li>
 <li>Use CSV version of the datasets.</li>
 <li>Use the <code>read.csv()</code> to import the downloaded datasets into RStudio: 1.) name the fly-tipping records as <code>flytipping_data</code>; 2.) name the waste re-use centre records as <code>waste_reuse_data</code>.</li>
 </ul>

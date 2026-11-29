@@ -497,7 +497,7 @@ window.Quarto = {
 <ol type="1">
 <li><p><strong>Frequency distribution and table for ambient NO<span class="math inline">\(_2\)</span> levels in Barcelona</strong>, which told us how often a particular measure for NO<span class="math inline">\(_2\)</span> was observed. For instance, we found that in Barcelona, the common measure for ambient NO<span class="math inline">\(_2\)</span> were values that fell in the range of 50-60ppb that accounted for <code>19.08%</code> of the data.</p></li>
 <li><p><strong>Cumulative frequency distribution of ambient NO<span class="math inline">\(_2\)</span> levels in Barcelona</strong>, which - based on a stated value/threshold of interest - indicated how often a particular measure for N0<span class="math inline">\(_2\)</span> was observed. For example, based on this threshold <code>&lt;50ppb</code>, we found that it corresponds to 246 measurements for NO<span class="math inline">\(_2\)</span> below <code>50ppb</code> which composed of <code>0.3426 (34.26%)</code> of the data.</p></li>
-<li><p><strong>Histogram</strong>, which was simply a graphically representation that reflected our Frequency distribution. For instance, the image we produced last week:</p></li>
+<li><p><strong>Histogram</strong>, which was simply a graphical representation that reflected our Frequency distribution. For instance, the image we produced last week:</p></li>
 </ol>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
@@ -536,10 +536,10 @@ Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>I want to acknowledge that this video is a re-used asset from the old <strong>GEOG0013: Geography in the Field I</strong> module which no longer exist.</p>
+<p>I want to acknowledge that this video is a re-used asset from the old <strong>GEOG0013: Geography in the Field I</strong> module which no longer exists.</p>
 </div>
 </div>
-<p>Do remember a time in our GSCEs when we were asked to compute the probability of an event such as - let’s say - what the probability of throwing a die just once and it showing the value “six” as an outcome? The obvious answer to that is <code>1/6</code>. Here, we computed the <strong>probability</strong> of just a <strong>single outcome</strong>. <strong>Probability Distributions</strong> on the other hand allows us to compute <strong>probabilities</strong> for <strong>ALL possible outcomes</strong>. There are <a href="https://en.wikipedia.org/wiki/List_of_probability_distributions"><strong>several</strong></a> different types of probability distributions; however, the most common types you will come across in data science are:</p>
+<p>Do you remember a time in our GCSEs when we were asked to compute the probability of an event such as - let’s say - what the probability of throwing a die just once and it showing the value “six” as an outcome? The obvious answer to that is <code>1/6</code>. Here, we computed the <strong>probability</strong> of just a <strong>single outcome</strong>. <strong>Probability Distributions</strong> on the other hand allows us to compute <strong>probabilities</strong> for <strong>ALL possible outcomes</strong>. There are <a href="https://en.wikipedia.org/wiki/List_of_probability_distributions"><strong>several</strong></a> different types of probability distributions; however, the most common types you will come across in data science are:</p>
 <ul>
 <li><strong>Normal Distribution</strong> for continuous data that are <em>measurable</em> (e.g., height, age, air pollution levels etc.)</li>
 <li><strong>Poisson Distribution</strong> for discrete data that are <em>countable</em> (e.g., number of COVID-19 cases, reported number of phone snatched victims etc.,)</li>
@@ -585,7 +585,7 @@ Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>I want to acknowledge that this video is a re-used asset from the old <strong>GEOG0013: Geography in the Field I</strong> module which no longer exist.</p>
+<p>I want to acknowledge that this video is a re-used asset from the old <strong>GEOG0013: Geography in the Field I</strong> module which no longer exists.</p>
 </div>
 </div>
 <p>We will need to re-import the <code>Barcelona_Air_Pollution_data.csv</code> into RStudio and call this object <code>air_quality_data</code>. Recall, we used this data in Week 3 - you can get the dataset from here and view instructions accordingly <a href="https://uclpg-msc-sgds.github.io/GEOG0186/04-frequency_distribution.html#learning-outcomes"><strong>[HERE]</strong></a>).</p>
@@ -624,7 +624,7 @@ Note
 <pre><code> [1]   0  10  20  30  40  50  60  70  80  90 100 110 120 130</code></pre>
 </div>
 </div>
-<p>Now, we are going to create the a vector for the <strong>x-axis</strong> which will contain a sequence of <strong>every</strong> possible value for the NO<span class="math inline">\(_2\)</span> within the range of <code>2ppb</code> (minimum) to <code>130ppb</code> (maximum). Here, we will create a series of clean values of equal intervals of <code>0.01</code> starting from <code>2</code> (lowest possible value), and up to <code>130</code> (highest possible value) that we know from our dataset.</p>
+<p>Now, we are going to create a vector for the <strong>x-axis</strong> which will contain a sequence of <strong>every</strong> possible value for the NO<span class="math inline">\(_2\)</span> within the range of <code>2ppb</code> (minimum) to <code>130ppb</code> (maximum). Here, we will create a series of clean values of equal intervals of <code>0.01</code> starting from <code>2</code> (lowest possible value), and up to <code>130</code> (highest possible value) that we know from our dataset.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># create actual x-axis for every single possible value between 2 to 130</span></span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>x_axis <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">2</span>, <span class="dv">130</span>, <span class="at">by =</span> <span class="fl">0.01</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -713,14 +713,14 @@ Note
 </div>
 </div>
 </div>
-<p>Let see the maximum probability density estimate, this information will help us to customise the y-axis appropriately</p>
+<p>Let’s see the maximum probability density estimate, this information will help us to customise the y-axis appropriately</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">max</span>(probability_estimates)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.01933797</code></pre>
 </div>
 </div>
-<p>Its <code>0.01933797</code>. Okay then, so let’s add y-axis which starts from <code>0</code> and end at <code>0.020</code> spaced at intervals of <code>0.005</code>.</p>
+<p>It is <code>0.01933797</code>. Okay then, so let’s add y-axis which starts from <code>0</code> and end at <code>0.020</code> spaced at intervals of <code>0.005</code>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># create a plot from scratch</span></span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(x_axis, probability_estimates, <span class="at">type =</span> <span class="st">"l"</span>, <span class="at">lwd =</span> <span class="dv">3</span>, <span class="at">axes =</span> <span class="cn">FALSE</span>,</span>
@@ -805,7 +805,7 @@ Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>I want to acknowledge that this video is a re-used asset from the old <strong>GEOG0013: Geography in the Field I</strong> module which no longer exist.</p>
+<p>I want to acknowledge that this video is a re-used asset from the old <strong>GEOG0013: Geography in the Field I</strong> module which no longer exists.</p>
 </div>
 </div>
 <p>From the above graph - the image shows that for each value of NO<span class="math inline">\(_2\)</span> along the x-axis corresponds to some <strong>probability density</strong> estimate on the y-axis. For instance, the <strong>probability density</strong> for NO<span class="math inline">\(_2\)</span> levels being <strong>exactly</strong> equal to <code>63ppb</code> is <code>0.01911</code> (<code>1.911%</code>); and for an example, the <strong>probability density</strong> for NO<span class="math inline">\(_2\)</span> levels being <strong>exactly</strong> equal to <code>80ppb</code> is <code>0.01191</code> (<code>1.1191%</code>) etc.</p>
