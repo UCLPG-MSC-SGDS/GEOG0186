@@ -402,9 +402,9 @@ Provide the necessary interpretation of their relationship.
 **HINTS**: Because the data points are time-series - make sure to use the `diff()` in the `cor.test()` or `lm()` to de-trend observations, as well as remove any autocorrelation between lagged values for both **PM2.5** and **PM10**. Lastly, when building your regression model - the code should look something like: `lm(diff(pm10) ~ diff(pm2.5))` so that it is modelling the change in PM10 as a function of the change in PM2.5.
 
 :::{.callout-important}
-**Submission Deadline: TBC**
+**Submission Deadline: Thursday 3rd December**
 
-You need to submit the work via Moodle, through the [**GEOG0186: LONDON** page]().
+You need to submit the work via Moodle, through the [**GEOG0186: LONDON** page].
 
 Please download the answer sheet [**HERE**](https://github.com/UCLPG-MSC-SGDS/GEOG0186/raw/main/tasks/Answers%20sheet%20for%20task%204.docx). You can use the answer sheet for this worksheet to insert your answers into the appropriate sections.
 :::

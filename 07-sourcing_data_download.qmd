@@ -122,7 +122,7 @@ URL_london_recycling <- "https://data.london.gov.uk/download/vd67o/15ddc38a-0a37
 ```
 
 ```{r set_up_path_wk5, include = FALSE}
-knitr::opts_knit$set(root.dir = "/Users/anwarmusah/Documents/Websites/GEOG0186/datasets/All Data")
+knitr::opts_knit$set(root.dir = normalizePath("datasets/All Data", mustWork = TRUE))
 knitr::opts_chunk$set(cache = FALSE)
 ```
 

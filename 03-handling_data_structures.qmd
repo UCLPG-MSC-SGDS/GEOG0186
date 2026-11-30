@@ -124,7 +124,7 @@ Since, we have already set the working directory to the folder containing this d
 To read a CSV file into R, we can use the `read.csv()` function to import it as a **data frame object** named `school_data` using the assignment operator (`<-`):
 
 ```{r setup, include = FALSE}
-knitr::opts_knit$set(root.dir = "/Users/anwarmusah/Documents/Websites/GEOG0186/datasets/All Data")
+knitr::opts_knit$set(root.dir = normalizePath("datasets/All Data", mustWork = TRUE))
 knitr::opts_chunk$set(cache = TRUE)
 ```
 

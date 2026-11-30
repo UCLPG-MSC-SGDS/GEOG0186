@@ -63,7 +63,7 @@ Let's begin!
 Let us import the following dataset `Barcelona_Air_Pollution_data.csv` into RStudio, and call this object `air_quality_data`.
 
 ```{r set_up_path_GIF2, include = FALSE}
-knitr::opts_knit$set(root.dir = "/Users/anwarmusah/Documents/Websites/GEOG0186/datasets/All Data")
+knitr::opts_knit$set(root.dir = normalizePath("datasets/All Data", mustWork = TRUE))
 knitr::opts_chunk$set(cache = FALSE)
 ```
 

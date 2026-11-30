@@ -134,9 +134,9 @@ Using the field collected data - you must explore the differences between two gr
 3. Use the **Unpaired/paired t-test**, depending on your dataset, to perform the statistical test to answer the above question. Provide full interpretation of whether the differences are statistically significant or not.
 
 :::{.callout-important}
-**Submission Deadline: TBC**
+**Submission Deadline: Thursday 10th December**
 
-You need to submit the work via Moodle, through the [**GEOG0186: LONDON** page]().
+You need to submit the work via Moodle, through the [**GEOG0186: LONDON** page].
 
 Please download the answer sheet [**HERE**](https://github.com/UCLPG-MSC-SGDS/GEOG0186/raw/main/tasks/Answers%20sheet%20for%20task%205.docx). You can use the answer sheet for this worksheet to insert your answers into the appropriate sections.
 :::

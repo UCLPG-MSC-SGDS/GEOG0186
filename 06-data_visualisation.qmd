@@ -40,7 +40,7 @@ The emphasis is building a plot from scratch and fully customising it. Alright, 
 Let us import the following dataset `Barcelona_Air_Pollution_DayNight-Time_data.csv` into RStudio, and call this object `air_pollution_daily_data`.
 
 ```{r set_up_path_wk5, include = FALSE}
-knitr::opts_knit$set(root.dir = "/Users/anwarmusah/Documents/Websites/GEOG0186/datasets/All Data")
+knitr::opts_knit$set(root.dir = normalizePath("datasets/All Data", mustWork = TRUE))
 knitr::opts_chunk$set(cache = FALSE)
 ```
 
