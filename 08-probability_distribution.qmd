@@ -377,3 +377,7 @@ In this worksheet, we will put into practice some of the basics we learned in So
 Generate a probability distribution curve to support this result.
 
 **Hints** - look at sections [**1.4**](https://uclpg-msc-sgds.github.io/GEOG0186/08-probability_distribution.html#using-the-normal-distribution-for-making-a-prediction-length-1750-minutes) and [**1.4.2**](https://uclpg-msc-sgds.github.io/GEOG0186/08-probability_distribution.html#scenario-2-the-probabilities-for-at-least).
+
+:::{.callout-important}
+Please use the answer sheet [**HERE**](https://github.com/UCLPG-MSC-SGDS/GEOG0186/raw/main/tasks/Answers%20sheet%20for%20task%203.docx) to insert your answers into the appropriate sections.
+:::
