@@ -15,7 +15,7 @@ library("lubridate")
 # cll2
 
 data <- importAURN(site = c("ca1", "cll2"),
-	year = 2025,
+	year = as.integer(format(Sys.Date(), "%Y")),
 	data_type = "daily",
 	pollutant = c("pm2.5", "pm10"))
 

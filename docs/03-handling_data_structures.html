@@ -1045,7 +1045,7 @@ Important
 </tr>
 </tbody>
 </table>
-<p>Let’s illustrate with the <code>school_data</code> object. We are interested in primary schools with a total of 500 hundred or more students. This operation is <strong>always</strong> row-based. We will need to use the <code>$</code> to call the column <code>TotalStudents</code> and the logical operator for this filter is <code>&gt;=</code>:</p>
+<p>Let’s illustrate with the <code>school_data</code> object. We are interested in primary schools with a total of 500 or more students. This operation is <strong>always</strong> row-based. We will need to use the <code>$</code> to call the column <code>TotalStudents</code> and the logical operator for this filter is <code>&gt;=</code>:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>schools_500plus <span class="ot">&lt;-</span> school_data[school_data<span class="sc">$</span>TotalStudents <span class="sc">&gt;=</span> <span class="dv">500</span>, ]</span>
 <span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>schools_500plus</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1104,7 +1104,7 @@ Important
 56           800           2</code></pre>
 </div>
 </div>
-<p>What if were interested in primary schools with an OFSTED score of <code>1</code> (Excellent). Again, this operation is row-based and so we will need to use the <code>$</code> to call the column <code>OfstedGrade</code> and the logical operator for this filter is <code>==</code>:</p>
+<p>What if we were interested in primary schools with an OFSTED score of <code>1</code> (Excellent). Again, this operation is row-based and so we will need to use the <code>$</code> to call the column <code>OfstedGrade</code> and the logical operator for this filter is <code>==</code>:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>schools_ofsted1 <span class="ot">&lt;-</span> school_data[school_data<span class="sc">$</span>OfstedGrade <span class="sc">==</span> <span class="dv">1</span>, ]</span>
 <span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>schools_ofsted1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1201,7 +1201,7 @@ Important
 </ul>
 <p><strong>Scenario: Stormwater Drainage Survey Data</strong></p>
 <p>In Accra, between June and July 2024, we conducted a stormwater drainage survey to identify exposed drainage points along street segments that were clogged with solid waste (e.g., plastics and rubbish) and stagnant water, with the aim of reducing the burden of poor environmental sanitation and the risk of mosquito-borne infestation.</p>
-<p>Following information has been captured in annotated images:</p>
+<p>The following information has been captured in annotated images:</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">

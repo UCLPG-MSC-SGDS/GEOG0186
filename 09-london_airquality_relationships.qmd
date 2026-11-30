@@ -65,18 +65,43 @@ knitr::include_graphics('assets/all_images/london_openair/dataframe_image.png', 
 
 - The columns **variable** and **Parameter_name** contain the shorthand notation and actual name, respectively, of the air pollution contaminant being measure. 
 
-- The columns **start_date** and **end_date** refer to when that monitoring network started, whether if its _ongoing_ or if its _retired_. The **end_date** shows if its still _ongoing_, or if its _retired_.
+- The columns **start_date** and **end_date** refer to when that monitoring network started, whether if its _ongoing_ or if its _retired_. The **end_date** shows if its still _ongoing_, or if its _retired_ for a specific air quality parameter.
+
+:::{.callout-note}
+For example, the first 15 rows represent one **AURN** location in Aberdeen (at Latitude: 57.16 and Longitude: -2.09) which has collected air measures for 15 different air pollution parameters starting somewhere in the late 90s, and for some (Sulphur Dioxide or Carbon Monoxide) - their collection was stopped in 2007, well other has ceased in 2019, or 2021.
+:::
 
 You can visualise the spatial distribution of these sites that are currently active using the `networkMap()` function
 
-```{r, openair_atlas}
+```{r, openair_atlas, eval=FALSE}
 # map of all air pollution monitors
 networkMap(source = "aurn", control = "site_type", year = 2026)
 ```
 
+In the example above, the year `2026` is hard-coded into the `networkMap()` call. If we run the code again in `2027` or `2028`, we’ll have to update the year manually each time! Instead, we can use `format(Sys.Date(), "%Y")` to get the current year from the computer’s system date. Since `format()` returns the year as text, we use `as.integer()` to convert it to an integer before passing it to `networkMap()`.
+
+```{r, print_date_string}
+# prints the year from computer system as string/character
+format(Sys.Date(), "%Y")
+```
+
+As you can see, the year is returned as a character string. Use `as.integer()` to convert it to a whole number before passing it to `networkMap()`. See:
+
+```{r, print_date_integer}
+as.integer(format(Sys.Date(), "%Y"))
+```
+
+```{r, openair_atlas_again}
+# map of all air pollution monitors
+data_year <- as.integer(format(Sys.Date(), "%Y"))
+networkMap(source = "aurn", control = "site_type", year = data_year)
+```
+
+Let’s use `as.integer(format(Sys.Date(), "%Y"))` or the `format()` function in this practical moving forward - trust me on this! It will save us a lot of time hard-coding dates in our time series outputs!
+
 ### Air pollution information
 
-We explored details about the networks. Now, let us extract the actual pollution measures from the networks themselves - **daily averages**. The sites of interest are at the following locations:
+We explored details about the networks. Now, let us extract the actual pollution measures from the networks themselves as **daily averages**. The sites of interest are at the following locations:
 
 - **London North Kensington** (Code: **KC1**)
 
@@ -87,14 +112,36 @@ We will extract the following parameters as an example:
 - Particulate matter (`pm2.5`)
 - Particulate matter (`pm10`)
 
-We can extract information into a data frame by using the `importAURN()` function. Let us retrieve the available records for 2026:
+We can extract information into a data frame by using the `importAURN()` function. Let us retrieve the available records for **`r data_year`**:
 
 ```{r, data_extraction_openair}
 air_KC1 <- importAURN(
 	site = "KC1", 
-	year = 2026, 
+	year = data_year,
 	data_type = "daily", 
 	pollutant = c("no2", "nox", "pm2.5", "pm10"))
+```
+
+```{r check_air_quality_data, echo=FALSE, results='asis'}
+has_pollutants <- all(c("date", "no2", "pm2.5") %in% names(air_KC1))
+if (has_pollutants) {
+  date_gaps <- diff(as.Date(air_KC1$date))
+  no2_changes <- diff(air_KC1$no2)
+  pm25_changes <- diff(air_KC1$pm2.5)
+  usable_changes <- is.finite(no2_changes) & is.finite(pm25_changes)
+  enough_data <- !anyNA(date_gaps) && sum(usable_changes) >= 3L &&
+    sd(no2_changes[usable_changes]) > 0 &&
+    sd(pm25_changes[usable_changes]) > 0
+} else {
+  enough_data <- FALSE
+}
+if (!enough_data) {
+  cat("\n**Data availability.** For ", data_year,
+      ", London North Kensington has too few usable, varying pairs of changes",
+      " in NO₂ and PM₂.₅ to run this worked example. Try again when more",
+      " observations are available.\n\n", sep = "")
+  knitr::knit_exit()
+}
 ```
 
 Show the first 10 rows:
@@ -103,7 +150,7 @@ Show the first 10 rows:
 head(air_KC1, n = 10)
 ```
 
-Data is never perfect! You will see that there are many missing records across the period, and the fact that a network (i.e., **KC1**) has no data on **PM10** throughout 2025. Anyways, we now have our dataset - let us analyse it!
+Data is never perfect! You will see that there are many missing records across the period. Anyways, we now have our dataset - let us analyse it!
 
 ## Analysing UK air pollution data
 
@@ -111,7 +158,7 @@ Data is never perfect! You will see that there are many missing records across t
 
 A time series plot is a graph that visualizes data collected in a sequence over time, with time on the horizontal (x-axis) and the measured variable on the vertical (y-axis). It is best used to identify trends, cycles, and patterns in data, such as economic fluctuations, weather changes, website traffic, or, in our case, changes in air pollution. These plots allow for analysis and forecasting by showing how a variable changes over specific time intervals like hours, days, months, or years.
 
-All the basic building blocks for building a graph from scratch was covered in [**Week 5 (see here)**](https://uclpg-msc-sgds.github.io/GEOG0186/06-data_visualisation.html#building-block-for-creating-a-plot-length-005257) - all of this comes full circle in this tutorial.
+All the basic building blocks for building a graph from scratch were covered in [**Week 5 (see here)**](https://uclpg-msc-sgds.github.io/GEOG0186/06-data_visualisation.html#building-block-for-creating-a-plot-length-005257) - all of this comes full circle in this tutorial.
 
 First, we need to make sure the date column is a proper calendar/date format by using the `as.Date()`, and by stating within that function, that the format of the date is in `YYYY-MM-DD` as "%Y-%m-%d":
 
@@ -121,31 +168,48 @@ air_KC1$date_formatted <- as.Date(air_KC1$date, format = "%Y-%m-%d")
 class(air_KC1$date_formatted)
 ```
 
+The information in our data extraction has a beginning date from **`r format(min(air_KC1$date_formatted, na.rm = TRUE), "%d %B %Y")`** which looks like **`r format(min(air_KC1$date_formatted, na.rm = TRUE))`** inside our dataset. The most recent date is **`r format(max(air_KC1$date_formatted, na.rm = TRUE), "%d %B %Y")`** entered as **`r format(max(air_KC1$date_formatted, na.rm = TRUE))`**.
+
+We can pull these for the dataset:
+```{r, pull_min_max_dates}
+# pull lowest date
+min(air_KC1$date_formatted)
+# pull most recent date
+max(air_KC1$date_formatted)
+```
+
 Now that we have confirmed the date format - we can proceed to create a **time series plot** specifically for NO2 at that location.
 
-We are going to use the `plot()` to create the graphical output, and `axis.Date()` to apply cosmetic changes to the x-axis which measures the time:
+We are going to use the `plot()` to create the graphical output, and use `format()` with `paste0()` to automatically insert `r format(min(air_KC1$date_formatted, na.rm = TRUE))` and `r format(max(air_KC1$date_formatted, na.rm = TRUE))` as the x-axis label, and then use `axis.Date()` to apply cosmetic changes to the x-axis which measures the time:
 
 ```{r timeseries_plot_NO2}
-plot(air_KC1$no2 ~ air_KC1$date_formatted, 
-	type="l", 
-	lwd=1.5, 
-	main="AURN: London North Kensington [Code: KC1]", 
-	ylab = "NO2 [PPB, Daily Average]", 
-	xlab = "Date [2026-01-01 to 2026-11-19]",
-	ylim = c(0, 70),
-	bty = "L",
-	xaxt = "n")
+# extract the dates first
+start_date <- min(air_KC1$date_formatted)
+end_date <- max(air_KC1$date_formatted)
+
+# generate time series plot
+plot(
+  air_KC1$no2 ~ air_KC1$date_formatted,
+  type = "l",
+  lwd = 1.5,
+  main = "AURN: London North Kensington [Code: KC1]",
+  ylab = "NO2 [PPB, Daily Average]",
+  xlab = paste0("Date [", format(start_date), " to ", format(end_date), "]"),
+  ylim = c(0, 70),
+  bty = "L",
+  xaxt = "n"
+)
 
 axis.Date(
-	side=1, 
-	at=seq(min(air_KC1$date_formatted), max(air_KC1$date_formatted), by = "months"), 
-	format="%Y-%m-%d", 
-	cex.axis = .9, 
-	labels = TRUE)
+  side = 1,
+  at = seq(start_date, end_date, by = "month"),
+  format = "%Y-%m-%d",
+  cex.axis = 0.9
+)
 ```
 
 :::{.callout-note}
-**Interpretation:** This is a face-value interpretation, and as you can see, it is quite difficult to discern clear patterns in NO₂ between **01/01/2026** and **19/11/2026**. But broadly speaking—and ignoring the jagged spikes—the overall pattern suggests a gradual decline in NO₂ levels from the start of the year until early September. From the beginning of September onwards, NO₂ levels begin to increase gradually. 
+**Interpretation:** This is a face-value interpretation for the NO₂ in **`r format(Sys.Date(), "%Y")`**, and as you can see, it is quite difficult to discern clear patterns in NO₂ between **`r format(min(air_KC1$date_formatted, na.rm = TRUE))`** and **`r format(max(air_KC1$date_formatted, na.rm = TRUE))`**. But broadly speaking—and ignoring the jagged spikes—the overall pattern suggests a gradual decline in NO₂ levels from the start of the year until early September. From the beginning of September onwards, NO₂ levels begin to increase gradually.
 :::
 
 ### Descriptive analysis of time-series data
@@ -170,7 +234,7 @@ range_no2 <- max_no2 - min_no2
 ```
 
 :::{.callout-important}
-**Interpretation**: The overall mean air pollution level for NO2 (in `r format(Sys.Date(), "%Y")`) in London North Kensington was `r round(mean_no2, 3)` ppb (with one SD of ±`r round(sd_no2, 2)` ppb). The overall range in the distribution was `r round(range_no2, 3)` ppb, where the lowest observed value was `r round(min_no2, 3)` ppb (minimum) and the highest observed value was `r round(max_no2, 3)` ppb (maximum).
+**Interpretation**: The overall mean air pollution level for NO2 (in `r data_year`) in London North Kensington was `r round(mean_no2, 3)` ppb (with one SD of ±`r round(sd_no2, 2)` ppb). The overall range in the distribution was `r round(range_no2, 3)` ppb, where the lowest observed value was `r round(min_no2, 3)` ppb (minimum) and the highest observed value was `r round(max_no2, 3)` ppb (maximum).
 :::
 
 While, this is basically a summary of the overall description of the distribution of NO2 - sometimes, its inappropriate or bad practice to summarise time series data in that fashion. It is best practice to report such summaries for time series data in a quarterly, or monthly manner, to see if their a distinct pattern that is temporally apparent.
@@ -205,7 +269,7 @@ tapply(air_KC1$no2, air_KC1$months, mean, na.rm = TRUE)
 tapply(air_KC1$no2, air_KC1$months, sd, na.rm = TRUE)
 ```
 
-Not too shabby! 
+Not too shabby! A quick note - `01` is January, `02` is Feburary, `03` is March, and so until `11` is November.
 
 ### Correlation
 
@@ -243,8 +307,16 @@ What this image illustrates - if there's an increase in the NO2 levels, it shows
 cor.test(diff(air_KC1$no2), diff(air_KC1$pm2.5))
 ```
 
+```{r correlation_test_noshow}
+#| include: false
+
+corr_output <- cor.test(diff(air_KC1$no2), diff(air_KC1$pm2.5))
+corr_estimate <- round(corr_output$estimate, 4)
+corr_pvalue <- format.pval(corr_output$p.value)
+```
+
 :::{.callout-important}
-**Interpretation**: The correlation between the changes in NO₂ and the changes in PM2.5 is **0.4206**. This indicates a moderate positive relationship i.e., When NO2 increases from one time point to the next, PM2.5 also tends to increase, and when NO2 decreases, PM2.5 tends to decrease. The p-value is extremely small (way below 0.05), meaning that the probability of observing a correlation this strong (or stronger) is not by chance, and therefore the correlation is statistically significant.
+**Interpretation**: The correlation between the changes in NO₂ and the changes in PM2.5 is `r corr_estimate`. This indicates a **moderate** positive relationship i.e., When NO2 increases from one time point to the next, PM2.5 also tends to increase, and when NO2 decreases, PM2.5 tends to decrease. The p-value is extremely small: `r corr_pvalue` which is way below `0.05`, meaning that the probability of observing a correlation this strong is not by chance, and therefore this **positive** correlation is statistically significant.
 :::
 
 ### Linear regression
@@ -255,7 +327,7 @@ It fits a straight line to the data: **Outcome = Intercept + Slope × Predictor 
 
 The slope tells you how much the outcome changes for every one-unit increase in the predictor. Suppose you want to understand how NO2 and PM2.5 relate to each other at a monitoring station. 
 
-- The **correlation** tells you whether they move together (e.g., correlation = **0.4206**).
+- The **correlation** tells you whether they move together (e.g., correlation = **`r corr_estimate`**).
 - But, a **linear regression** goes further and quantifies how much PM2.5 changes when NO2 changes.
 
 Without going into too much details about linear regression - let us use a simple example, and fit a linear model regression model using `lm()` function:
@@ -265,13 +337,34 @@ modelfit <- lm(diff(air_KC1$pm2.5) ~ diff(air_KC1$no2))
 summary(modelfit)
 ```
 
-The above code `lm(diff(pm25) ~ diff(no2))` means that we are modelling the change in PM2.5 as a function of the change in NO2. From the printed output, the explore the following results:
+```{r lm_regression_noshow}
+#| include: false
 
-- **Intercept** (0.005887): The intercept is essentially zero and is not statistically significant (p = 0.985 which is bigger than 0.05). This means that when there is no change in NO2, the expected change in PM2.5 is 0.005887 which is effectively zero.
-- **Slope for NO2 [0.324 (p < 0.001)]**: The slope is the key result - here, for every unit increase in NO2 will result in PM2.5 to increases on average by 0.324 µg/m³. This increase is significant because its p-value is below 0.05. A small note - this confirms a moderate, positive, and statistically significant short-term association between the two pollutants, and it aligns with the correlation result we previously obtained (0.4206).
-- **Model fit (0.1741)**: The R² of 0.1741, which means that 17.41% of the variation in changes in PM2.5 is explained by changes in NO2. Generally, its a poor model if this is below 20%. 20-40% is moderate; 40-70% is good; and anything above 70% is an excellent model.
+# regression model
+modelfit <- lm(diff(air_KC1$pm2.5) ~ diff(air_KC1$no2))
 
-That is how you perform a regression model - the main resul of interest is the **slope** and its **p-value**.
+# extract only the estimates
+intercept <- round(modelfit$coefficients[1], 4)
+no2_coef <- round(modelfit$coefficients[2], 4)
+
+# use modelfit object to extract diagnostic values
+model_summary <- summary(modelfit)
+# P-values for the intercept
+intercept_pvalue <- round(coef(model_summary)[, "Pr(>|t|)"][1], 3)
+# P-values for the NO₂ slope
+no2_coef_pvalue <- format.pval(coef(model_summary)[, "Pr(>|t|)"][2])
+# Adjusted R-squared
+r2_adjusted <- round(model_summary$adj.r.squared, 4)
+r2_adj_percentage <- r2_adjusted * 100
+```
+
+The above code `lm(diff(pm25) ~ diff(no2))` means that we are modelling the change in PM2.5 as a function of the change in NO2. From the printed output, explore the following results:
+
+- **Intercept (`r intercept`)**: The intercept is essentially very low and is not statistically significant (p value = `r intercept_pvalue` which is above `0.05`). This means that when there is no change in NO2, the expected change in PM2.5 is `r intercept` which is effectively marginal.
+- **Slope for NO2 [`r no2_coef` (p value = `r no2_coef_pvalue` < 0.001)]**: The slope is the key result - here, for every unit increase in NO2 will result in PM2.5 to increases on average by `r no2_coef` µg/m³. This increase is significant because its p-value (`r no2_coef_pvalue`) is way below `0.05`. A small note - this confirms a moderate, positive, and statistically significant short-term association between the two pollutants, and it aligns with the correlation result we previously obtained (`r corr_estimate`).
+- **Model fit (`r r2_adjusted`)**: The R² of `r r2_adjusted`, which means that `r r2_adj_percentage`% of the variation in changes in PM2.5 is explained by changes in NO2. Generally, its a **POOR** model. Why? Because, if you have an adjusted R² value this is below 20% it means that its a poor model. An R² that falls in-between 20-40% is moderate; 40-70% is good; and anything above 70% is an excellent model. 100% is impossible - meaning that you have committed a critical error somewhere!
+
+That is how you perform a regression model - the main result of interest is the **slope** and its **p-value**.
 
 # Worksheet Four: London Air Quality I
 
@@ -284,9 +377,9 @@ In this worksheet, the aim of this worksheet is conduct an exploratory analysis 
 - **Data type**: _Daily_
 - **Particulate matter** (`pm2.5`)
 - **Particulate matter** (`pm10`)
-- **Year** (`2025`)
+- **Year** (`r data_year`)
 
-From the above information, use the `importAURN()` code to extract all 2025 measurements for **PM2.5** and **PM10** from **CA1** and **CLL2** locations. What is the code syntax for this operation?
+From the above information, use the `importAURN()` code to extract all `r data_year` measurements for **PM2.5** and **PM10** from **CA1** and **CLL2** locations. What is the code syntax for this operation?
 
 **HINT**: The code syntax should resemble the follow: `importAURN(site = c(...), year = , data_type = , pollutant = c(...))`. The data extraction for both **CA1** and **CLL2** need to be performed in one line of code for efficiency.
 
@@ -309,9 +402,9 @@ Provide the necessary interpretation of their relationship.
 **HINTS**: Because the data points are time-series - make sure to use the `diff()` in the `cor.test()` or `lm()` to de-trend observations, as well as remove any autocorrelation between lagged values for both **PM2.5** and **PM10**. Lastly, when building your regression model - the code should look something like: `lm(diff(pm10) ~ diff(pm2.5))` so that it is modelling the change in PM10 as a function of the change in PM2.5.
 
 :::{.callout-important}
-**Submission Deadline: Thursday 27th November, 2025**
+**Submission Deadline: TBC**
 
-The above date is a hard deadline! You need to submit the work via Moodle, through the [**GEOG0186: LONDON** page](https://moodle.ucl.ac.uk/course/view.php?id=51594).
+You need to submit the work via Moodle, through the [**GEOG0186: LONDON** page]().
 
 Please download the answer sheet [**HERE**](https://github.com/UCLPG-MSC-SGDS/GEOG0186/raw/main/tasks/Answers%20sheet%20for%20task%204.docx). You can use the answer sheet for this worksheet to insert your answers into the appropriate sections. Please note that this Worksheet 4, in particular will only be marked with individualised feedback to the script.
 :::

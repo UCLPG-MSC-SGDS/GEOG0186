@@ -124,7 +124,7 @@ plot(air_pollution_daily_data$NO2_Daily_Average, air_pollution_daily_data$PM10_D
 
 **What is this code doing?**
 
-1. `expression()` lets R render block of text - particularly useful for maths notation.
+1. `expression()` lets R render a block of text - particularly useful for maths notation.
 2. Use the square brackets `[ ]` on text/number to make it a subscript: e.g., `"NO"[2]" -> NO₂`.
 3. `*` concatenates text/math parts inside `expression()` (no space added unless in quotes).
 

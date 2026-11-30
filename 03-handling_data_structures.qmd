@@ -297,14 +297,14 @@ Often, we want to filter based on more than one condition — for example, "citi
 |`&`|AND | `country == "England" & population <= 600000` | Both conditions are true |
 |`|`|OR | `country == "England" | country == "Wales"` | True for either England or Wales |
 
-Let's illustrate with the `school_data` object. We are interested in primary schools with a total of 500 hundred or more students. This operation is **always** row-based. We will need to use the `$` to call the column `TotalStudents` and the logical operator for this filter is `>=`: 
+Let's illustrate with the `school_data` object. We are interested in primary schools with a total of 500 or more students. This operation is **always** row-based. We will need to use the `$` to call the column `TotalStudents` and the logical operator for this filter is `>=`:
 
 ```{r}
 schools_500plus <- school_data[school_data$TotalStudents >= 500, ]
 schools_500plus
 ```
 
-What if were interested in primary schools with an OFSTED score of `1` (Excellent). Again, this operation is row-based and so we will need to use the `$` to call the column `OfstedGrade` and the logical operator for this filter is `==`:
+What if we were interested in primary schools with an OFSTED score of `1` (Excellent). Again, this operation is row-based and so we will need to use the `$` to call the column `OfstedGrade` and the logical operator for this filter is `==`:
 
 ```{r}
 schools_ofsted1 <- school_data[school_data$OfstedGrade == 1, ]
@@ -363,7 +363,7 @@ In this worksheet, we will put into practice some of the basics we learned in In
 
 In Accra, between June and July 2024, we conducted a stormwater drainage survey to identify exposed drainage points along street segments that were clogged with solid waste (e.g., plastics and rubbish) and stagnant water, with the aim of reducing the burden of poor environmental sanitation and the risk of mosquito-borne infestation.
 
-Following information has been captured in annotated images:
+The following information has been captured in annotated images:
 
 ```{r echo=FALSE, out.width = "100%", fig.align='center', cache=TRUE,}
 knitr::include_graphics('assets/all_images/tasks/00_drain_exhibits.png', error = FALSE) 

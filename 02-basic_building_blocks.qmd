@@ -160,7 +160,7 @@ Notice how the objects `a`, `b`, `c` and `d` and their values are listed and sto
 (5*(a-c)/d)^2
 ```
 
-Let us create more objects but this time we will assign character string(s) to them. Please note that when typing a string of characters as data you will need to cover them with quotation marks `"..."`. For example, say we want to create a string object called `y` and assign it with some text `"Hello!"`. We do this by typing `y <- "Hello!"`.
+Let us create more objects, but this time we will assign character string(s) to them. Please note that when typing a string of characters as data you will need to cover them with quotation marks `"..."`. For example, say we want to create a string object called `y` and assign it with some text `"Hello!"`. We do this by typing `y <- "Hello!"`.
 
 Try these examples of assigning the following character text to an object:
 

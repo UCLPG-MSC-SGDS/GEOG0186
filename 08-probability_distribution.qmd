@@ -73,7 +73,7 @@ Watch on [**[YouTube]**](https://youtu.be/tE-TnsHz43s)
 I want to acknowledge that this video is a re-used asset from the old **GEOG0013: Geography in the Field I** module which no longer exists.
 :::
 
-We will need to re-import the `Barcelona_Air_Pollution_data.csv` into RStudio and call this object `air_quality_data`. Recall, we used this data in Week 3 - you can get the dataset from here and view instructions accordingly  [**[HERE]**](https://uclpg-msc-sgds.github.io/GEOG0186/04-frequency_distribution.html#learning-outcomes)).
+We will need to re-import the `Barcelona_Air_Pollution_data.csv` into RStudio and call this object `air_quality_data`. Recall, we used these data in Week 3 - you can get the dataset from here and view instructions accordingly  [**[HERE]**](https://uclpg-msc-sgds.github.io/GEOG0186/04-frequency_distribution.html#learning-outcomes)).
 
 ```{r set_up_path_wk5, include = FALSE}
 knitr::opts_knit$set(root.dir = "/Users/anwarmusah/Documents/Websites/GEOG0186/datasets/All Data")

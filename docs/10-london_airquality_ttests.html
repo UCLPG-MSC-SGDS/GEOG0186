@@ -476,24 +476,31 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<span class="st">"openair"</span>)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>air_data_ttest <span class="ot">&lt;-</span> <span class="fu">importAURN</span>(<span class="at">site =</span> <span class="fu">c</span>(<span class="st">"KC1"</span>, <span class="st">"LOFS"</span>), <span class="at">year =</span> <span class="dv">2025</span>, <span class="at">data_type =</span> <span class="st">"daily"</span>, <span class="at">pollutant =</span> <span class="st">"pm2.5"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Importing AQ Data ■■■■■■■■■■■■■■■■                  50% |  ETA:  2s</code></pre>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>data_year <span class="ot">&lt;-</span> <span class="fu">as.integer</span>(<span class="fu">format</span>(<span class="fu">Sys.Date</span>(), <span class="st">"%Y"</span>))</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>air_data_ttest <span class="ot">&lt;-</span> <span class="fu">importAURN</span>(</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">site =</span> <span class="fu">c</span>(<span class="st">"KC1"</span>, <span class="st">"LOFS"</span>),</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">year =</span> data_year,</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">data_type =</span> <span class="st">"daily"</span>,</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">pollutant =</span> <span class="st">"pm2.5"</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-</div>
-<p>First thing, since we are comparing groups i.e., <strong>KC1</strong> and <strong>LOFS</strong>. Explore the mean <strong>PM2.5</strong> by stations using <code>tapply()</code> function:</p>
+<p>We are comparing two groups, <strong>KC1</strong> and <strong>LOFS</strong>. Use <code>tapply()</code> to explore the mean <strong>PM2.5</strong> concentration at each station:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tapply</span>(air_data_ttest<span class="sc">$</span>pm2<span class="fl">.5</span>, air_data_ttest<span class="sc">$</span>code, mean, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># print mean pm2.5 for KC1 and LOFS</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tapply</span>(air_data_ttest<span class="sc">$</span>pm2<span class="fl">.5</span>, air_data_ttest<span class="sc">$</span>code, mean, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>     KC1     LOFS 
-8.636080 7.822469 </code></pre>
+7.680523 9.890919 </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tapply</span>(air_data_ttest<span class="sc">$</span>pm2<span class="fl">.5</span>, air_data_ttest<span class="sc">$</span>code, sd, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># print standard deviation pm2.5 for KC1 and LOFS</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tapply</span>(air_data_ttest<span class="sc">$</span>pm2<span class="fl">.5</span>, air_data_ttest<span class="sc">$</span>code, sd, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>     KC1     LOFS 
-7.159948 3.539562 </code></pre>
+6.674617 7.754132 </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">boxplot</span>(air_data_ttest<span class="sc">$</span>pm2<span class="fl">.5</span> <span class="sc">~</span> air_data_ttest<span class="sc">$</span>code, <span class="at">ylab =</span> <span class="st">"Daily Average PM2.5 (μg/m³)"</span>, <span class="at">xlab =</span> <span class="st">"Location"</span>, <span class="at">outline =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># print boxplot showing pm2.5's distribution (ie Median, IQR, max and min) for KC1 and LOFS</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">boxplot</span>(air_data_ttest<span class="sc">$</span>pm2<span class="fl">.5</span> <span class="sc">~</span> air_data_ttest<span class="sc">$</span>code, <span class="at">ylab =</span> <span class="st">"Daily Average PM2.5 (μg/m³)"</span>, <span class="at">xlab =</span> <span class="st">"AURN Location"</span>, <span class="at">outline =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -502,22 +509,26 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>We can see, at face value, the average <strong>PM2.5</strong> at <strong>KC1</strong> (i.e., Kensington) is 8.786, which is slightly higher than <strong>LOFS</strong> (i.e., Farringdon) which has an average of 7.605. Visually, however, it is difficult based on medians, but KC1 has a wide distribution with more extreme values.</p>
-<p>Now, we want to know whether this difference is <strong>statistically significant</strong>. We can do this by using the <code>t.test()</code> and declaring <code>paired = FALSE</code>.</p>
+<p>We can see, at face value, the average <strong>PM2.5</strong> at <strong>KC1</strong> (i.e., Kensington) is 7.6805225 , which is <strong>slightly lower than</strong> <strong>LOFS</strong> (i.e., Farringdon) which has an average of 9.8909189. Visually, however, it is difficult based on medians, but KC1 has a wide distribution with more extreme values.</p>
+<p>Now, we want to know whether this difference is <strong>statistically significant</strong>. We can do this by using <code>t.test()</code> and declaring <code>paired = FALSE</code>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(air_data_ttest<span class="sc">$</span>pm2<span class="fl">.5</span>[air_data_ttest<span class="sc">$</span>code <span class="sc">==</span> <span class="st">"KC1"</span>], air_data_ttest<span class="sc">$</span>pm2<span class="fl">.5</span>[air_data_ttest<span class="sc">$</span>code <span class="sc">==</span> <span class="st">"LOFS"</span>], <span class="at">paired =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  air_data_ttest<span class="sc">$</span>pm2<span class="fl">.5</span>[air_data_ttest<span class="sc">$</span>code <span class="sc">==</span> <span class="st">"KC1"</span>],</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  air_data_ttest<span class="sc">$</span>pm2<span class="fl">.5</span>[air_data_ttest<span class="sc">$</span>code <span class="sc">==</span> <span class="st">"LOFS"</span>],</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">paired =</span> <span class="cn">FALSE</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     Welch Two Sample t-test
 
 data:  air_data_ttest$pm2.5[air_data_ttest$code == "KC1"] and air_data_ttest$pm2.5[air_data_ttest$code == "LOFS"]
-t = 1.8549, df = 564.04, p-value = 0.06413
+t = -3.9425, df = 649.62, p-value = 8.941e-05
 alternative hypothesis: true difference in means is not equal to 0
 95 percent confidence interval:
- -0.04793465  1.67515572
+ -3.311331 -1.109461
 sample estimates:
 mean of x mean of y 
- 8.636080  7.822469 </code></pre>
+ 7.680523  9.890919 </code></pre>
 </div>
 </div>
 <div class="callout callout-style-default callout-important callout-titled">
@@ -532,13 +543,23 @@ Important
 <div class="callout-body-container callout-body">
 <p><strong>Interpretation:</strong> This <strong>unpaired t-test</strong> examines whether the average PM2.5 concentration differs between two air-quality monitoring stations: KC1 and LOFS. It shows the following:</p>
 <ol type="1">
-<li><p><strong>Difference</strong> in means i.e., PM2.5 at KC1: <strong>8.79 µg/m³</strong>, and LOFS is <strong>7.61 µg/m³</strong>. So KC1 has a higher average PM2.5 than LOFS by about 1.18 µg/m³.</p></li>
-<li><p><strong>Statistical significance</strong> with <strong>p = 0.01347</strong> which is less than 0.05. Therefore, the difference in mean PM2.5 between the two stations is <strong>statistically significant</strong>. This means that at <strong>KC1</strong>, it genuinely tends to experience higher PM2.5 levels than LOFS.</p></li>
+<li><p><strong>Difference</strong> in means i.e., PM2.5 at KC1: <strong>7.681 µg/m³</strong>, and LOFS is <strong>9.891 µg/m³</strong>. So LOFS has a higher average PM2.5 than KC1 by about <strong>2.2103964µg/m³</strong>.</p></li>
+<li><p><strong>Statistical significance</strong> with <strong>p value = 8.941e-05</strong> which is less than <code>0.05</code>. Therefore, the difference in mean PM2.5 between the two stations is <strong>statistically significant</strong>. This means that the pollution levels at those two locations were genuinely different, and that <strong>LOFS</strong> experienced higher PM2.5 levels than <strong>KC1</strong> in 2026.</p></li>
 </ol>
 </div>
 </div>
-<div class="(.callout-warning)">
-<p>Suppose that repeat pollution measurements were taken at the <strong>same</strong> location but at different time points - your dataset is structured as a <strong>before-and-after</strong> comparison. Here you must used a <strong>paired t-test</strong> <strong>NOT</strong> the <strong>unpaired</strong> one! In the <code>t.test()</code> make sure to set the option <code>paired = TRUE</code> to perform a <strong>paired t-test</strong>!</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Warning
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Suppose that repeat pollution measurements were taken at the <strong>same</strong> location but at different time points - your dataset is structured as a <strong>before-and-after</strong> comparison. Here you must use a <strong>paired t-test</strong> <strong>NOT</strong> the <strong>unpaired</strong> one! In the <code>t.test()</code> make sure to set the option <code>paired = TRUE</code> to perform a <strong>paired t-test</strong>!</p>
+</div>
 </div>
 <p>Okay folks, that is how you execute a <strong>t-test</strong>. Now, you should be able to do the final worksheet, and adapt the code to your own dataset.</p>
 </section>
@@ -562,8 +583,8 @@ Important
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Submission Deadline: Thursday 4th December, 2025</strong></p>
-<p>The above date is a hard deadline! You need to submit the work via Moodle, through the <a href="https://moodle.ucl.ac.uk/course/view.php?id=51594"><strong>GEOG0186: LONDON</strong> page</a>.</p>
+<p><strong>Submission Deadline: TBC</strong></p>
+<p>You need to submit the work via Moodle, through the <a href=""><strong>GEOG0186: LONDON</strong> page</a>.</p>
 <p>Please download the answer sheet <a href="https://github.com/UCLPG-MSC-SGDS/GEOG0186/raw/main/tasks/Answers%20sheet%20for%20task%205.docx"><strong>HERE</strong></a>. You can use the answer sheet for this worksheet to insert your answers into the appropriate sections. Please note that this Worksheet 5, in particular will only be marked with individualised feedback to the script.</p>
 </div>
 </div>

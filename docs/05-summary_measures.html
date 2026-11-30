@@ -563,11 +563,11 @@ Warning
 </section>
 <section id="analysing-air-pollution-data-in-barcelona-part-ii" class="level2" data-number="1.3">
 <h2 data-number="1.3" class="anchored" data-anchor-id="analysing-air-pollution-data-in-barcelona-part-ii"><span class="header-section-number">1.3</span> Analysing air pollution data in Barcelona (Part II)</h2>
-<p>Here, we will focus on descriptive statistics - last week, we learnt how to do <strong>frequency distributions</strong>. Now, we are going to compute measures of <strong>central tendency</strong> and <strong>variability</strong>. in such data set. Doing these type of analysis we help us understand the distribution of the dataset more making the interpretation a lot easier.</p>
+<p>Here, we will focus on descriptive statistics - last week, we learnt how to do <strong>frequency distributions</strong>. Now, we are going to compute measures of <strong>central tendency</strong> and <strong>variability</strong>. In such data set. Doing these type of analysis we help us understand the distribution of the dataset more making the interpretation a lot easier.</p>
 <p>Let’s begin!</p>
 <section id="setting-working-directory-reading-a-csv-file" class="level3" data-number="1.3.1">
 <h3 data-number="1.3.1" class="anchored" data-anchor-id="setting-working-directory-reading-a-csv-file"><span class="header-section-number">1.3.1</span> Setting Working Directory &amp; Reading a CSV File</h3>
-<p>Let us import the following dataset <code>Barcelona_Air_Pollution_data.csv</code> into RStudio, and call this object <code>air_ quality_data</code>.</p>
+<p>Let us import the following dataset <code>Barcelona_Air_Pollution_data.csv</code> into RStudio, and call this object <code>air_quality_data</code>.</p>
 <p>Remember - always make sure that your work directory is linked to your folder containing your data.</p>
 <p>For <strong>Windows</strong>:</p>
 <div class="cell">
@@ -592,7 +592,7 @@ Warning
 </section>
 <section id="range-values-i---minimum-and-maximum" class="level3" data-number="1.3.2">
 <h3 data-number="1.3.2" class="anchored" data-anchor-id="range-values-i---minimum-and-maximum"><span class="header-section-number">1.3.2</span> Range values I - Minimum and Maximum</h3>
-<p>The range values basically corresponds to extreme values in the dataset i.e., the <strong>lowest</strong> and <strong>highest</strong> that is present. You can use the functions <code>min()</code> and <code>max()</code> to report these extreme values.</p>
+<p>The range values basically correspond to extreme values in the dataset i.e., the <strong>lowest</strong> and <strong>highest</strong> that is present. You can use the functions <code>min()</code> and <code>max()</code> to report these extreme values.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">min</span>(air_quality_data<span class="sc">$</span>NO2_est)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -603,7 +603,7 @@ Warning
 <pre><code>[1] 130</code></pre>
 </div>
 </div>
-<p>The range is difference between the minimum and maximum value. R does not have a function for this, so you will have to compute it on your own:</p>
+<p>The range is the difference between the minimum and maximum value. R does not have a function for this, so you will have to compute it on your own:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">max</span>(air_quality_data<span class="sc">$</span>NO2_est) <span class="sc">-</span> <span class="fu">min</span>(air_quality_data<span class="sc">$</span>NO2_est)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -637,7 +637,7 @@ Warning
 </section>
 <section id="central-tendency-measure-i-mean" class="level3" data-number="1.3.4">
 <h3 data-number="1.3.4" class="anchored" data-anchor-id="central-tendency-measure-i-mean"><span class="header-section-number">1.3.4</span> Central Tendency Measure I: Mean</h3>
-<p>The <strong>mean</strong> is the average of a set of numbers — it’s found by adding up all the values and then dividing by the number of values. Its the most common statistic used to summarise continuous data! <strong>It is a central estimate</strong>. Computing the mean in R is very simple - all you have to do is use the <code>mean()</code> function.</p>
+<p>The <strong>mean</strong> is the average of a set of numbers — it’s found by adding up all the values and then dividing by the number of values. It’s the most common statistic used to summarise continuous data! <strong>It is a central estimate</strong>. Computing the mean in R is very simple - all you have to do is use the <code>mean()</code> function.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(air_quality_data<span class="sc">$</span>NO2_est)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -647,14 +647,14 @@ Warning
 </section>
 <section id="central-tendency-measure-ii-median" class="level3" data-number="1.3.5">
 <h3 data-number="1.3.5" class="anchored" data-anchor-id="central-tendency-measure-ii-median"><span class="header-section-number">1.3.5</span> Central Tendency Measure II: Median</h3>
-<p>Like <strong>mean</strong>, the <strong>median</strong> is also a central estimate! However, The <strong>median</strong> is actually the middle-most value of a dataset when the values are arranged in order. Its the another common statistic used to summarise continuous data especially if it not following a <strong>normal distribution</strong> (which we will cover in week 6)! Computing a median in R is also very simple - all you have to do is use the <code>median()</code> function.</p>
+<p>Like <strong>mean</strong>, the <strong>median</strong> is also a central estimate! However, The <strong>median</strong> is actually the middle-most value of a dataset when the values are arranged in order. It’s another common statistic used to summarise continuous data especially if it not following a <strong>normal distribution</strong> (which we will cover in week 6)! Computing a median in R is also very simple - all you have to do is use the <code>median()</code> function.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">median</span>(air_quality_data<span class="sc">$</span>NO2_est)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 59</code></pre>
 </div>
 </div>
-<p>These descriptive estimates are easy to compute. Can be tedious if you will have to use all these functions! You can compute these measure of the fly as summaries by simply use the <code>summary()</code> function on the variable of interest (i.e., <code>NO2_est</code> from the original dataset).</p>
+<p>These descriptive estimates are easy to compute. Can be tedious if you will have to use all these functions! You can compute these measures on the fly by using the <code>summary()</code> function on the variable of interest (i.e., <code>NO2_est</code> from the original dataset).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># compute all descriptive summaries measurements</span></span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(air_quality_data<span class="sc">$</span>NO2_est)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -663,7 +663,7 @@ Warning
    2.00   46.00   59.00   59.69   74.00  130.00 </code></pre>
 </div>
 </div>
-<p>As you can see using <code>summary()</code> automatically gives you almost all the summary estimates needed for interpretation. The NO<span class="math inline">\(_2\)</span> air levels in Barcelona was <code>59.69ppb</code> (with median <code>59.00pbb</code>). The lowest and highest values are <code>2.0ppb</code> and <code>130.0ppb</code>, respectively (with 25th and 75th percentiles being <code>46.00ppb</code> and <code>74.00pbb</code>, respectively.)</p>
+<p>As you can see using <code>summary()</code> automatically gives you almost all the summary estimates needed for interpretation. The NO<span class="math inline">\(_2\)</span> air levels in Barcelona averaged <code>59.69ppb</code> (with a median of <code>59.00ppb</code>). The lowest and highest values are <code>2.0ppb</code> and <code>130.0ppb</code>, respectively (with 25th and 75th percentiles being <code>46.00ppb</code> and <code>74.00pbb</code>, respectively.)</p>
 </section>
 <section id="measure-of-variability-standard-deviation" class="level3" data-number="1.3.6">
 <h3 data-number="1.3.6" class="anchored" data-anchor-id="measure-of-variability-standard-deviation"><span class="header-section-number">1.3.6</span> Measure of variability: Standard Deviation</h3>
@@ -687,7 +687,7 @@ Warning
 </div>
 </div>
 </div>
-<p>The above box plot is essential the visual representation of the summary results churned by the <code>summary()</code>. Here is the concise interpretation of the above results:</p>
+<p>The above box plot is essentially a visual representation of the summary results churned by the <code>summary()</code>. Here is the concise interpretation of the above results:</p>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -698,7 +698,7 @@ Important
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Interpretation</strong>: The overall mean air pollution levels for NO<span class="math inline">\(_2\)</span> in Eixample (Barcelona) from 718 observation was <code>59.69ppb</code> (with one SD of <code>±20.63ppb</code>). 25% (at the lower end i.e., lower quartile) of the distribution for air population levels for Nitrogen Dioxide are below <code>46.00ppb</code> (which is considered to cause low health impact); while from 75% onwards (i.e., upper quartile) of the distribution has air pollution levels of N0<span class="math inline">\(_2\)</span> which is above <code>74.00pbb</code> (which is consider to considered to cause some moderate health impact). The overall range in the distribution is <code>128ppb</code> where the lowest observed value is <code>2.0ppb</code> (minimum) and the highest observed value is <code>130ppb</code> (maximum)</p>
+<p><strong>Interpretation</strong>: The overall mean air pollution levels for NO<span class="math inline">\(_2\)</span> in Eixample (Barcelona) from 718 observations was <code>59.69ppb</code> (with one SD of <code>±20.63ppb</code>). 25% (at the lower end i.e., lower quartile) of the distribution for air population levels for Nitrogen Dioxide are below <code>46.00ppb</code> (which is considered to cause low health impact); while from 75% onwards (i.e., upper quartile) of the distribution has air pollution levels of N0<span class="math inline">\(_2\)</span> which is above <code>74.00pbb</code> (which is consider to considered to cause some moderate health impact). The overall range in the distribution is <code>128ppb</code> where the lowest observed value is <code>2.0ppb</code> (minimum) and the highest observed value is <code>130ppb</code> (maximum)</p>
 </div>
 </div>
 </section>
@@ -729,7 +729,7 @@ Note
 </div>
 </div>
 <ol start="2" type="1">
-<li>Generate a box plot using <code>boxplot()</code> function to show the distribution PM10. Ensure that the image is fully annotated with title and y-titles.</li>
+<li>Generate a box plot using <code>boxplot()</code> function to show the distribution of PM10. Ensure that the image is fully annotated with title and y-titles.</li>
 </ol>
 <div class="{callout-important}">
 <p>Have a go at these questions before revealing the solution codes and output below</p>
@@ -781,7 +781,7 @@ Important
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Interpretation</strong>: The overall mean of PM10 in Eixample (Barcelona) from 718 observation was <code>31.81</code> (with one SD of <code>±9.54</code>). 25% (at the lower end i.e., lower quartile) of the distribution for this variable is below <code>26.00</code>; while from 75% onwards (i.e., upper quartile) of the distribution is above <code>38.00</code>. The overall range in the distribution is <code>57.00</code> where the lowest observed value is <code>3.0</code> (minimum) and the highest observed value is <code>60.0</code> (maximum)</p>
+<p><strong>Interpretation</strong>: The overall mean of PM10 in Eixample (Barcelona) from 718 observations was <code>31.81</code> (with one SD of <code>±9.54</code>). 25% (at the lower end i.e., lower quartile) of the distribution for this variable is below <code>26.00</code>; while from 75% onwards (i.e., upper quartile) of the distribution is above <code>38.00</code>. The overall range in the distribution is <code>57.00</code> where the lowest observed value is <code>3.0</code> (minimum) and the highest observed value is <code>60.0</code> (maximum)</p>
 </div>
 </div>
 </details>

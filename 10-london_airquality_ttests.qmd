@@ -36,35 +36,89 @@ Let me show you how by using open source data as a motivating example:
 ```{r demostration_databuild}
 library("openair")
 
-air_data_ttest <- importAURN(site = c("KC1", "LOFS"), year = 2025, data_type = "daily", pollutant = "pm2.5")
+data_year <- as.integer(format(Sys.Date(), "%Y"))
+
+air_data_ttest <- importAURN(
+    site = c("KC1", "LOFS"),
+    year = data_year,
+    data_type = "daily",
+    pollutant = "pm2.5"
+    )
 ```
 
-First thing, since we are comparing groups i.e., **KC1** and **LOFS**. Explore the mean **PM2.5** by stations using `tapply()` function:
+```{r check_station_data, echo=FALSE, results='asis'}
+counts <- vapply(c("KC1", "LOFS"), function(station) {
+  sum(air_data_ttest$code == station & is.finite(air_data_ttest$pm2.5), na.rm = TRUE)
+}, integer(1))
+if (any(counts < 2L)) {
+  cat("\n**Data availability.** For ", data_year,
+      ", at least one station has fewer than two usable PM₂.₅ readings.",
+      " The worked t-test needs observations at both stations. Try again",
+      " when more observations are available.\n\n", sep = "")
+  knitr::knit_exit()
+}
+```
+
+We are comparing two groups, **KC1** and **LOFS**. Use `tapply()` to explore the mean **PM2.5** concentration at each station:
 
 ```{r mean_groups_analysis}
+# print mean pm2.5 for KC1 and LOFS
 tapply(air_data_ttest$pm2.5, air_data_ttest$code, mean, na.rm = TRUE)
+# print standard deviation pm2.5 for KC1 and LOFS
 tapply(air_data_ttest$pm2.5, air_data_ttest$code, sd, na.rm = TRUE)
-boxplot(air_data_ttest$pm2.5 ~ air_data_ttest$code, ylab = "Daily Average PM2.5 (μg/m³)", xlab = "Location", outline = FALSE)
+# print boxplot showing pm2.5's distribution (ie Median, IQR, max and min) for KC1 and LOFS
+boxplot(air_data_ttest$pm2.5 ~ air_data_ttest$code, ylab = "Daily Average PM2.5 (μg/m³)", xlab = "AURN Location", outline = FALSE)
 ```
 
-We can see, at face value, the average **PM2.5** at **KC1** (i.e., Kensington) is 8.786, which is slightly higher than **LOFS** (i.e., Farringdon) which has an average of 7.605. Visually, however, it is difficult based on medians, but KC1 has a wide distribution with more extreme values.
+```{r mean_groups_analysis_noshow}
+#| include: false
 
-Now, we want to know whether this difference is **statistically significant**. We can do this by using the `t.test()` and declaring `paired = FALSE`.
+# print mean pm2.5 for KC1 and LOFS
+mean_result <- tapply(air_data_ttest$pm2.5, air_data_ttest$code, mean, na.rm = TRUE)
+# print standard deviation pm2.5 for KC1 and LOFS
+sd_result <- tapply(air_data_ttest$pm2.5, air_data_ttest$code, sd, na.rm = TRUE)
+```
+
+We can see, at face value, the average **PM2.5** at **KC1** (i.e., Kensington) is `r mean_result[1]` , which is **slightly lower than** **LOFS** (i.e., Farringdon) which has an average of `r mean_result[2]`. Visually, however, it is difficult based on medians, but KC1 has a wide distribution with more extreme values.
+
+Now, we want to know whether this difference is **statistically significant**. We can do this by using `t.test()` and declaring `paired = FALSE`.
 
 ```{r ttest_analysis}
-t.test(air_data_ttest$pm2.5[air_data_ttest$code == "KC1"], air_data_ttest$pm2.5[air_data_ttest$code == "LOFS"], paired = FALSE)
+t.test(
+  air_data_ttest$pm2.5[air_data_ttest$code == "KC1"],
+  air_data_ttest$pm2.5[air_data_ttest$code == "LOFS"],
+  paired = FALSE
+)
+```
+
+```{r ttest_analysis_noshow_calculations}
+#| include: false
+
+# print outputs - make sure its dynamic on every update
+mean_KC1  <- mean(air_data_ttest$pm2.5[air_data_ttest$code == "KC1"], na.rm = TRUE)
+mean_LOFS  <- mean(air_data_ttest$pm2.5[air_data_ttest$code == "LOFS"], na.rm = TRUE)
+diff_mean <- mean_LOFS - mean_KC1
+
+# print outputs of ttest unpaired
+ttest_result <- t.test(
+  air_data_ttest$pm2.5[air_data_ttest$code == "KC1"],
+  air_data_ttest$pm2.5[air_data_ttest$code == "LOFS"],
+  paired = FALSE
+)
+
+ttest_pvalue <- format.pval(ttest_result$p.value)
 ```
 
 :::{.callout-important}
 **Interpretation:** This **unpaired t-test** examines whether the average PM2.5 concentration differs between two air-quality monitoring stations: KC1 and LOFS. It shows the following:
 
-1. **Difference** in means i.e., PM2.5 at KC1: **8.79 µg/m³**, and LOFS is **7.61 µg/m³**. So KC1 has a higher average PM2.5 than LOFS by about 1.18 µg/m³.
+1. **Difference** in means i.e., PM2.5 at KC1: **`r round(mean_KC1, 3)` µg/m³**, and LOFS is **`r round(mean_LOFS, 3)` µg/m³**. So LOFS has a higher average PM2.5 than KC1 by about **`r diff_mean`µg/m³**.
 
-2. **Statistical significance** with **p = 0.01347** which is less than 0.05. Therefore, the difference in mean PM2.5 between the two stations is **statistically significant**. This means that at **KC1**, it genuinely tends to experience higher PM2.5 levels than LOFS.
+2. **Statistical significance** with **p value = `r ttest_pvalue`** which is less than `0.05`. Therefore, the difference in mean PM2.5 between the two stations is **statistically significant**. This means that the pollution levels at those two locations were genuinely different, and that **LOFS** experienced higher PM2.5 levels than **KC1** in `r format(Sys.Date(), "%Y")`.
 :::
 
-:::(.callout-warning)
-Suppose that repeat pollution measurements were taken at the **same** location but at different time points - your dataset is structured as a **before-and-after** comparison. Here you must used a **paired t-test** **NOT** the **unpaired** one! In the `t.test()` make sure to set the option `paired = TRUE` to perform a **paired t-test**!
+::: {.callout-warning}
+Suppose that repeat pollution measurements were taken at the **same** location but at different time points - your dataset is structured as a **before-and-after** comparison. Here you must use a **paired t-test** **NOT** the **unpaired** one! In the `t.test()` make sure to set the option `paired = TRUE` to perform a **paired t-test**!
 :::
 
 Okay folks, that is how you execute a **t-test**. Now, you should be able to do the final worksheet, and adapt the code to your own dataset.
@@ -80,9 +134,9 @@ Using the field collected data - you must explore the differences between two gr
 3. Use the **Unpaired/paired t-test**, depending on your dataset, to perform the statistical test to answer the above question. Provide full interpretation of whether the differences are statistically significant or not.
 
 :::{.callout-important}
-**Submission Deadline: Thursday 4th December, 2025**
+**Submission Deadline: TBC**
 
-The above date is a hard deadline! You need to submit the work via Moodle, through the [**GEOG0186: LONDON** page](https://moodle.ucl.ac.uk/course/view.php?id=51594).
+You need to submit the work via Moodle, through the [**GEOG0186: LONDON** page]().
 
 Please download the answer sheet [**HERE**](https://github.com/UCLPG-MSC-SGDS/GEOG0186/raw/main/tasks/Answers%20sheet%20for%20task%205.docx). You can use the answer sheet for this worksheet to insert your answers into the appropriate sections. Please note that this Worksheet 5, in particular will only be marked with individualised feedback to the script.
 :::

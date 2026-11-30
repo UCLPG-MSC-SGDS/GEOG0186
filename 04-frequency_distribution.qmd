@@ -146,7 +146,7 @@ Let's list the observations for Nitrogen Dioxide (NO$_2$) in Barcelona:
 air_quality_data$NO2_est
 ```
 
-In a list format it is quite difficult to make head or tail on what observations appear frequently and its distribution. To summarise this - it will be helpful to classify the information into **Classes** and then obtain the **Frequency** and **Cumulative Frequency** in a table. We call this table a **Frequency Table**.
+In a list format it is quite difficult to make head or tail of what observations appear frequently and its distribution. To summarise this - it will be helpful to classify the information into **Classes** and then obtain the **Frequency** and **Cumulative Frequency** in a table. We call this table a **Frequency Table**.
 
 The minimum value for NO$_2$ is 2 and the maximum is 130. We can group the 718 observations into 13 **classes** using an interval of 10s e.g., `1-10, 11-20, 21-30, 31-40, 41-50, 51-60, 61-70, 71-80, 81-90, 91-100, 101-110, 111-120` and `121-130`
 
@@ -200,14 +200,14 @@ We can now generate our **Frequency Table** and hence determine **Frequency** an
 table(air_quality_data$Groups)
 ```
 
-Using `table()` function only shows results in the Console - lets store the table results in a **data frame** object and call it `frequency_results`:
+Using `table()` function only shows results in the Console - let’s store the table results in a **data frame** object and call it `frequency_results`:
 
 ```{r table_freq_result1}
 frequency_results <- data.frame(table(air_quality_data$Groups))
 frequency_results
 ```
 
-You can see column names `Var1` and `Freq`. The `Var1` is the original `Groups` columns which has been renamed to `Var1`. The `Freq` column was generated from the `table()` function. We can rename the 1st and 2nd columns using `colnames()`.
+You can see column names `Var1` and `Freq`. The `Var1` is the original `Groups` column which has been renamed to `Var1`. The `Freq` column was generated from the `table()` function. We can rename the 1st and 2nd columns using `colnames()`.
 
 ```{r column_name1}
 # rename first column t9 "Groups"
@@ -262,7 +262,7 @@ embed_youtube('QifkfNmmcSA', height=400, allowfullscreen = TRUE) %>% use_align('
 ```
 [[**Watch on YouTube**]](https://youtu.be/QifkfNmmcSA)
 
-The frequency table for **Frequencies** and **Cumulative Frequencies** can be graphical represented in a form of **Histogram** and **Cumulative Frequency Plot** (or **Ogive Plot**) respectively. Now, the data we need must be in its original form (i.e., not grouped) to plot the histogram, and we will need to use the `classes` object which we created earlier on from the `seq()` function so as to be used as `breaks` in the `hist()` plot function:
+The frequency table for **Frequencies** and **Cumulative Frequencies** can be graphically represented in a form of **Histogram** and **Cumulative Frequency Plot** (or **Ogive Plot**) respectively. Now, the data we need must be in its original form (i.e., not grouped) to plot the histogram, and we will need to use the `classes` object which we created earlier on from the `seq()` function so as to be used as `breaks` in the `hist()` plot function:
 
 ```{r histogramPlot}
 hist(air_quality_data$NO2_est, breaks = classes)

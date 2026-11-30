@@ -135,7 +135,7 @@ download.file(URL_london_recycling,
 	mode = "wb")
 ```
 
-If you check in your work directory folder - you see that the dataset has been downloaded and automatically saved there.
+Check your working directory to see the downloaded dataset.
 
 ```{r echo=FALSE, out.width = "100%", fig.align='center', cache=TRUE,}
 knitr::include_graphics('assets/all_images/open_source_website/05_downloaded.png', error = FALSE)
